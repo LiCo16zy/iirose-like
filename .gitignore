@@ -3,3 +3,4 @@ dist/
 demo/src/tokens.css
 .DS_Store
 *.log
+*.zip
