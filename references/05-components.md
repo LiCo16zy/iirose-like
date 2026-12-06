@@ -46,6 +46,8 @@ The base surface. 40px rail, 1px hairline, z-1, body padding 24. The rail is 40p
   flex: 1;
 }
 .panel__body { padding: var(--s-5); }
+/* If the body is a full-bleed row list, set padding: 0 and let the rows carry 12/24 —
+   do not add panel padding on top of row padding. */
 ```
 
 ## Row list
@@ -74,7 +76,7 @@ For messages, settings items, search results. 40px minimum; 64px with a meta lin
 .row__face { width: 32px; height: 32px; border-radius: 0; filter: grayscale(1); }
 .row__meta { display: flex; gap: var(--s-2); align-items: baseline; }
 .row__name { color: var(--ink-full); font-size: var(--fs-14); }
-.row__meta time { color: var(--ink-3); font-size: var(--fs-12); font-variant-numeric: tabular-nums; }
+.row__meta time { color: var(--ink-2); font-size: var(--fs-12); font-variant-numeric: tabular-nums; }
 .row__text { margin: 0; color: var(--ink-1); font-size: var(--fs-14); }
 ```
 
@@ -99,6 +101,13 @@ Dense variant: replace **both** 14px values with `--fs-13`; never mix 13 and 14 
 ```
 
 A primary button is the same button with brighter ink and border — never a filled accent.
+
+Visual height is 32px, which is below the 40×40 tap target. Keep the look and extend the hit area:
+
+```css
+.btn { position: relative; }
+.btn::before { content: ""; position: absolute; inset: -4px; }
+```
 
 ## Chip
 
@@ -213,9 +222,21 @@ Hero = label + display + lead: three roles, no more. If you need a section title
 ```
 
 ```css
-.empty { display: grid; place-items: center; gap: var(--s-3); padding: var(--s-7) 0; color: var(--ink-3); font-size: var(--fs-14); }
+.empty { display: grid; place-items: center; gap: var(--s-3); padding: var(--s-7) 0; color: var(--ink-2); font-size: var(--fs-14); }
 .empty__glyph { font-size: 24px; opacity: .5; }
 ```
+
+## Presence dot
+
+Presence has no colour token, and it does not need one — brightness carries it:
+
+```css
+.dot { width: 6px; height: 6px; border-radius: var(--r-dot); background: var(--ink-full); }
+.dot--away { background: var(--ink-3); }
+.dot--empty { background: transparent; border: 1px solid var(--line-2); }
+```
+
+Never invent green/red for presence. `--danger` is for destructive actions only.
 
 ## Icons
 

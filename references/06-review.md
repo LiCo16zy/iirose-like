@@ -8,8 +8,8 @@ Ten checks. A page ships only when all ten pass. There is no partial credit: one
 Pass: zero hard-coded `ease`/`ease-in`/`ease-out`/`linear`/`cubic-bezier(...)` in transition or animation properties.
 Note: a delay (40ms stagger) is not an easing.
 
-**2. Duration budget.** Every duration is 150, 250 or 500 ms (`--d-fast`/`--d-base`/`--d-slow`); nothing exceeds 700 ms.
-Pass: grep the `transition`/`animation` declarations; all values are tokens. `animation-delay` is exempt — it schedules, it does not last.
+**2. Duration budget.** Every animation duration is 150, 250 or 500 ms (`--d-fast`/`--d-base`/`--d-slow`); nothing exceeds 700 ms.
+Pass: grep the `transition`/`animation` declarations; all values are tokens. Two things are exempt and must not be confused with duration: `animation-delay` (scheduling) and a toast's dwell time (1600 ms of *no* animation).
 
 **3. No gray text.** Text colour comes from `--ink-*` only.
 Pass: grep `color:` and `fill:`; no `#` hex and no `rgb(`/`rgba(` literals, except inside `tokens.css`.
@@ -31,8 +31,12 @@ Pass: count `backdrop-filter`; state where the glass is sampling from. If the an
 Pass: list the sizes you use and map each to a role. Three sizes that are all "body" is still FAIL; four roles is FAIL.
 Chrome (nav, footer) may use label or body and does not count against the content budget.
 
-**9. Contrast.** Body text ≥ 4.5:1; large display ≥ 3:1; anything below 3:1 must be non-essential (placeholder, disabled, decorative index).
-Pass: sample the five most common text/background pairs and write the ratios.
+**9. Contrast.** Three tiers:
+- text the reader parses (≥13px): ≥ 4.5:1 — use `--ink-1` or `--ink-2`;
+- decorative 12px labels (eyebrow, index, tag, footer, aside labels): ≥ 3:1 — `--ink-3` is legal here;
+- placeholder and disabled text: below 3:1 is tolerated because it is never load-bearing.
+
+Pass: sample the five most common text/background pairs, write the ratios, and state which tier each belongs to.
 
 **10. Motion earns its place.** Every animation is an entrance or a state change. No autoplay loop except ambient weather at ≤ 8% opacity.
 Pass: one line per animation stating its purpose; delete the ones you cannot justify.

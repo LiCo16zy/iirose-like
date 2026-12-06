@@ -62,7 +62,9 @@
   /* ---- layout ---- */
   --rail: 40px;
   --content: 980px;
-  --gutter: 48px;
+  --gutter: 48px;     /* > 1080 */
+  --gutter-md: 24px;  /* 720–1080 */
+  --gutter-sm: 20px;  /* < 720 */
 
   /* ---- type ---- */
   --font-sans: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, "Noto Sans SC", sans-serif;
@@ -78,7 +80,8 @@
   --fs-64: 64px;
   --lh-tight: 1.25;
   --lh-body: 1.7;
-  --track-label: .12em;
+  --track-label: .12em;         /* Latin labels */
+  --track-label-cjk: .06em;     /* CJK labels */
   --track-display: -.02em;      /* Latin display only */
   --track-display-cjk: 0em;     /* CJK display: 0 to .02em, never negative */
 

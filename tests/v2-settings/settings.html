@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="../assets/tokens.css">
 <style>
   /* Every colour, shadow, radius, duration and easing below is a token from
-     ../assets/tokens.css. Component dimensions (rail, 32px face, 6px dot)
-     come from references/05-components.md. */
+     ../assets/tokens.css; CJK label tracking is calc(--track-label / 2) = .06em
+     (04-type-color.md). Dimensions from references/05-components.md. */
 
   /* ---- backdrop: procedural material + light falloff (03-layout) ---- */
   .backdrop { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
@@ -75,8 +75,8 @@
   .rail--head { border-bottom: 1px solid var(--line-1); }
   .rail--foot { border-top: 1px solid var(--line-1); justify-content: space-between; }
   .rail__mark { flex: 0 0 auto; font-size: var(--fs-12); line-height: 1; color: var(--ink-2); }
-  .rail__title { flex: 1; font-size: var(--fs-12); line-height: 1; letter-spacing: var(--track-label); color: var(--ink-2); }
-  .rail__note { font-size: var(--fs-12); letter-spacing: var(--track-label); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .rail__title { flex: 1; font-size: var(--fs-12); line-height: 1; letter-spacing: calc(var(--track-label) / 2); color: var(--ink-2); }
+  .rail__note { font-size: var(--fs-12); letter-spacing: calc(var(--track-label) / 2); color: var(--ink-2); font-variant-numeric: tabular-nums; }
   .rail__actions { display: flex; gap: var(--s-2); }
 
   .panel__body { padding: var(--s-5); }
@@ -108,7 +108,7 @@
     height: 32px; padding: 0 var(--s-5);
     border: 1px solid var(--line-2); border-radius: var(--r-pill);
     color: var(--ink-1);
-    font-size: var(--fs-12); line-height: 1; letter-spacing: var(--track-label);
+    font-size: var(--fs-12); line-height: 1; letter-spacing: calc(var(--track-label) / 2);
     cursor: pointer;
     transition: opacity var(--d-fast) var(--ease), border-color var(--d-fast) var(--ease), color var(--d-fast) var(--ease);
   }
@@ -126,7 +126,7 @@
   .chip {
     display: inline-flex; align-items: center; height: 24px; padding: 0 var(--s-3);
     border: 1px solid var(--line-2); border-radius: var(--r-leaf);
-    font-size: var(--fs-12); letter-spacing: var(--track-label); color: var(--ink-2);
+    font-size: var(--fs-12); letter-spacing: calc(var(--track-label) / 2); color: var(--ink-2);
     font-variant-numeric: tabular-nums;
   }
 
@@ -138,7 +138,7 @@
     flex: 0 0 32px; width: 32px; height: 32px;
     display: grid; place-items: center;
     background: var(--c-surface-2); color: var(--ink-2);
-    font-size: var(--fs-12); letter-spacing: var(--track-label);
+    font-size: var(--fs-12); letter-spacing: calc(var(--track-label) / 2);
   }
   .member__main { flex: 1; min-width: 0; }
   .member__meta { display: flex; align-items: baseline; gap: var(--s-2); }
@@ -161,7 +161,7 @@
     padding: var(--s-4) var(--s-5) var(--s-2);
     border-top: 1px solid var(--line-1);
   }
-  .section-head .label { font-size: var(--fs-12); letter-spacing: var(--track-label); color: var(--ink-2); }
+  .section-head .label { font-size: var(--fs-12); letter-spacing: calc(var(--track-label) / 2); color: var(--ink-2); }
   .section-head .count { font-size: var(--fs-12); color: var(--ink-2); font-variant-numeric: tabular-nums; }
   .empty { display: grid; place-items: center; gap: var(--s-3); padding: var(--s-6) 0 var(--s-4); text-align: center; }
   .empty__glyph { font-size: var(--fs-24); line-height: 1; color: var(--ink-3); opacity: .6; }

@@ -26,11 +26,11 @@ Two different numbers, two different jobs: the **rail is 40px tall**; the **body
 }
 ```
 
-| Breakpoint | Gutter | Content | Display |
-|---|---|---|---|
-| > 1080px | 48px | 980px (1200 gallery) | 64px |
-| 720–1080px | 24px | fluid | 40px |
-| < 720px | 20px | fluid | 32–40px |
+| Breakpoint | Token | Gutter | Content | Display |
+|---|---|---|---|---|
+| > 1080px | `--gutter` | 48px | 980px (1200 gallery) | 64px |
+| 720–1080px | `--gutter-md` | 24px | fluid | 40px |
+| < 720px | `--gutter-sm` | 20px | fluid | 32–40px |
 
 The gutter only shrinks at a breakpoint, never grows: 48 → 24 → 20. A *negative* jump (48 → 20 between 720 and 721) is a bug — that is why the middle band exists.
 

@@ -28,7 +28,7 @@ A hero with 12 + 16 + 64 is three roles. Adding a 13px button makes it four; but
 Rules:
 
 - **Two sizes per screen.** A page has one display or page title, and body. Section titles may add a third. Four sizes means the hierarchy is being propped up by scale instead of spacing.
-- **Labels are small and spaced.** 12px with `.12em` tracking reads as a label (Latin). CJK labels use `.06em` — `.12em` on Chinese looks like broken kerning; 12px with no tracking reads as small text. The distinction is what makes a dense UI legible.
+- **Labels are small and spaced.** 12px with `--track-label` (.12em) reads as a label in Latin; CJK labels use `--track-label-cjk` (.06em), because .12em on Chinese looks like broken kerning. 12px with no tracking reads as small text. The distinction is what makes a dense UI legible.
 - **Display tracking is negative for Latin only.** Above 40px, `-.02em` keeps a Latin line from falling apart — use `--track-display`. CJK display uses `--track-display-cjk` (0 to .02em): negative tracking on Chinese crushes strokes and looks broken. Below 24px, never use negative tracking.
 - **Buttons are labels.** 12px with tracking, not 13 or 14.
 - **Numbers are tabular.** `font-variant-numeric: tabular-nums` anywhere a value changes.
