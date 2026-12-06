@@ -17,7 +17,7 @@ Never use `ease`, `ease-in-out`, or `linear` for UI. A single exception: a dragg
 | 500 ms | page/section entrance, image reveal, hero |
 | 700 ms | the ceiling — only for a full-page composition change |
 
-Rules: feedback is always shorter than navigation; an entrance never blocks input (pointer-events stay live); nothing animates while the user is reading, except ambient weather.
+Rules: feedback is always shorter than navigation; an entrance never blocks input (pointer-events stay live); nothing animates while the user is reading, except ambient weather. The 700 ms ceiling applies to one transition's **duration**; a stagger **delay** (40 ms per item) is scheduling and does not count.
 
 ## Entrance pattern (the workhorse)
 
@@ -65,14 +65,30 @@ iirose's panel switch is a real 3D cube, not a skew:
 
 Perspective is `(width + height) / 4` — tied to the surface, so a small panel and a large panel have the same apparent lens. Duration 500 ms. Use it at most once per interaction; two cubes on one screen is a toy.
 
-## Toast / status rail
+## Toast
 
-Three stages, 250 ms each: collapse (height → 40px) → swap text (instant) → expand (height → 432px if needed). The intermediate stage is what makes it feel mechanical instead of fading. In practice:
+The canonical toast is opacity + translate, 250 ms, no layout change:
 
 ```css
-.toast { transition: height var(--d-base) var(--ease), transform var(--d-base) var(--ease); }
-.toast[data-state="collapsed"] { height: 40px; }
+.toast {
+  transform: translate(-50%, 12px); opacity: 0;
+  transition: opacity var(--d-base) var(--ease), transform var(--d-base) var(--ease);
+}
+.toast[data-open="true"] { transform: translate(-50%, 0); opacity: 1; }
 ```
+
+Auto-dismiss after 1600 ms. Never animate its height.
+
+## Status rail (optional, mechanical)
+
+If the surface is a status bar rather than a floating toast, a three-stage collapse reads as machinery: 200 ms each (600 ms total, under the ceiling), collapse → swap text instantly → expand. This is the **one** place a `height` transition is allowed, because the layout must actually reflow:
+
+```css
+.rail { transition: height 200ms var(--ease); }
+.rail[data-state="collapsed"] { height: 40px; }
+```
+
+Use it at most once per interaction and never together with a toast.
 
 ## Ambient weather (the only loop)
 

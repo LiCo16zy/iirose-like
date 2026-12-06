@@ -8,33 +8,41 @@ Every surface that holds content has a 40px rail at the top and, if it has actio
 ┌──────────────────────────────┐
 │ rail 40px: icon + label      │
 ├──────────────────────────────┤
-│ content                      │
+│ content, padding 24px        │
 │                              │
 ├──────────────────────────────┤
 │ rail 40px: actions           │
 └──────────────────────────────┘
 ```
 
-The rail is what makes a page look engineered rather than assembled: the title and the footer share one height, one font size (12–14px, tracking .12em), one ink level. iirose's entire settings system is built on this — 40px header, 40px body offset, 40px footer.
+Two different numbers, two different jobs: the **rail is 40px tall**; the **body padding is 24px**. They do not contradict — a panel is `grid-template-rows: 40px 1fr auto`, and the body inside adds its own 24px. iirose does exactly this (`contentItemContent { top:40px; bottom:40px }` with 24px inner padding), which is why its panels line up across screens.
 
 ## Page shell
 
 ```css
-.shell { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; }
-.shell__main { width: min(100% - 48px, var(--content)); margin-inline: auto; }
+.shell {
+  width: min(100% - 2 * var(--gutter), var(--content));
+  margin-inline: auto;
+}
 ```
 
-- Content max width 980px (reading), 1200px (gallery).
-- Side gutter 24px on mobile, 48px on desktop.
-- Section spacing 80px; within a section, 40px; within a group, 24px.
+| Breakpoint | Gutter | Content | Display |
+|---|---|---|---|
+| > 1080px | 48px | 980px (1200 gallery) | 64px |
+| 720–1080px | 24px | fluid | 40px |
+| < 720px | 20px | fluid | 32–40px |
+
+The gutter only shrinks at a breakpoint, never grows: 48 → 24 → 20. A *negative* jump (48 → 20 between 720 and 721) is a bug — that is why the middle band exists.
+
+Section spacing 80px; within a section 40px; within a group 24px.
 
 ## Background composition
 
-Three layers, in this order:
+Three layers:
 
-1. **Photograph** — a real material (wood, concrete, paper, fabric), `object-fit: cover`, full bleed, fixed.
-2. **Scrim** — `background: #000` at 70–85% (noir) or `#f4f2ee` at 55–65% (paper). This is what turns a photo into a surface.
-3. **Light falloff** — one radial gradient, top-left, `rgba(255,255,255,.04)` → transparent, 60% radius. Optional; if the photo already has light, skip it.
+1. **Material** — either a photograph (wood, concrete, paper) **or a procedural texture**. Both are darkened to 8–15% brightness. A photograph is `object-fit: cover`; a procedural texture is a small tiled SVG.
+2. **Scrim** — flat `#000` at 65–85% (noir) or the paper colour at 55–65%. This is what turns an image into a surface.
+3. **Light falloff** — one radial gradient, top-left, `rgba(255,255,255,.04–.07)` → transparent, 60% radius. Optional.
 
 ```css
 .backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
@@ -42,11 +50,27 @@ Three layers, in this order:
 .backdrop::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 90% at 20% 0%, rgba(255,255,255,.05), transparent 60%); }
 ```
 
-Blur the photo only if text crosses it: `filter: blur(2px)` is enough; 20px blur is a crutch.
+**Important:** if `body` has an opaque background, a `z-index:-1` fixed layer is painted *behind* it and disappears. Keep `html` as the colour carrier and leave `body` transparent when you use a backdrop layer.
+
+### Procedural material (no photograph needed)
+
+An SVG turbulence tile reads as brushed wood / concrete and has no licensing problem. Two octaves of `feTurbulence` with an anisotropic frequency (very low in x, higher in y) plus a colour matrix:
+
+```html
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200">
+  <filter id="w" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.006 0.16" numOctaves="5" seed="11" stitchTiles="stitch"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.36  0 0 0 0 0.30  1 0 0 0 0"/>
+  </filter>
+  <rect width="1200" height="1200" filter="url(#w)"/>
+</svg>
+```
+
+Place it as `background-image` at `opacity: .2` over black, or darken the colour matrix. The result is a material that never repeats visibly and cannot be mistaken for a mesh gradient.
 
 ## Grid
 
-12 columns, 24px gutter, content width 980/1200.
+12 columns, 24px gutter, content 980/1200.
 
 | Span | Use |
 |---|---|
@@ -60,10 +84,10 @@ Cards never go four-across at 980px; if you need four, the content is a list, no
 
 ## Density
 
-- Line-height 1.7 for body is generous on purpose: on black, tight text vibrates.
-- Minimum 40% empty space in any hero. If the hero is full, it is a poster, not a page.
-- Maximum 3 levels of nesting visible at once. A panel inside a panel inside a panel is a bug.
-- Lists: 40px rows when the row is a label, 64–80px when it has a title plus meta.
+- Line-height 1.7 for body on black: tight text vibrates.
+- Minimum 40% empty space in any hero.
+- Maximum 3 levels of nesting visible at once.
+- Lists: 40px rows for labels, 64–80px for title + meta.
 
 ## Z-index scale
 
@@ -77,20 +101,18 @@ Cards never go four-across at 980px; if you need four, the content is a list, no
 60   toast
 ```
 
-Never `z-index: 9999`. If you need it, the stacking context is wrong.
+Never `z-index: 9999`.
 
 ## Responsive
 
-Two breakpoints: 720px and 1080px.
-
-- 1080px: content 980, 12 columns, display 64px.
-- 720–1080: content fluid, 8 columns, display 40px, hero padding 40px.
-- < 720: single column, 4px gutters become 20px, display 32px, rails 40px stay, cards become rows, all hover states remove (no hover on touch).
-
-Never scale type with `vw`; use `clamp(32px, 6vw, 64px)` only for the display line, and never below 32px.
+- Breakpoints: 720px and 1080px, nothing else.
+- < 720: single column, gutter 20, display 32–40, cards become rows.
+- Hover is a capability, not a width: put hover styles inside `@media (hover: hover)`; on touch, rely on `:active` and visible hairline states.
+- Never scale body type with `vw`; `clamp(32px, 6vw, 64px)` is allowed for the display line only, and never below 32px.
+- Minimum tap target 40×40px.
 
 ## Motion + layout together
 
-- A panel that pushes content uses 40px (rail) or 80px (rail + gutter), animated with width/height — the one exception to "transform only", because the layout must actually reflow.
+- A panel that pushes content reflows by 40px (rail) or 80px (rail + gutter) and may animate its width/height — the one layout exception, used only by status rails.
 - A panel that overlays uses transform and does not reflow the page.
-- Sticky headers: translate the header out by its own height, 250 ms, on scroll down; back in on scroll up. Never shrink it.
+- Sticky headers translate out by their own height, 250ms, on scroll down; back on scroll up. Never shrink them.

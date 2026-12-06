@@ -36,20 +36,20 @@
   .face { width: 32px; height: 32px; background: var(--c-surface-3); flex: none; }
   .main { min-width: 0; }
   .meta { display: flex; gap: var(--s-2); align-items: baseline; }
-  .name { color: var(--ink-full); font-size: var(--fs-13); }
+  .name { color: var(--ink-full); font-size: var(--fs-14); }
   .time { color: var(--ink-3); font-size: var(--fs-12); font-variant-numeric: tabular-nums; }
   .text { margin: 2px 0 0; color: var(--ink-1); font-size: var(--fs-14); }
   .chips { display: flex; gap: var(--s-2); padding: var(--s-3) var(--s-5) var(--s-5); }
   .chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border: 1px solid var(--line-2); border-radius: var(--r-leaf); font-size: var(--fs-12); color: var(--ink-2); }
   .chip--f { border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); }
   .chip--m { border-color: color-mix(in srgb, var(--accent-2) 45%, transparent); color: var(--accent-2); }
-  .btn { height: 32px; padding: 0 var(--s-5); border: 1px solid var(--line-2); border-radius: var(--r-pill); color: var(--ink-1); font-size: var(--fs-13); transition: opacity var(--d-fast) var(--ease), border-color var(--d-fast) var(--ease); }
+  .btn { height: 32px; padding: 0 var(--s-5); border: 1px solid var(--line-2); border-radius: var(--r-pill); color: var(--ink-1); font-size: var(--fs-12); letter-spacing: var(--track-label); transition: opacity var(--d-fast) var(--ease), border-color var(--d-fast) var(--ease); }
   .btn:hover { opacity: .7; border-color: var(--line-3); }
-  .btn:active { opacity: .1; }
+  .btn:active { opacity: .35; }
   .btn--primary { color: var(--ink-full); border-color: var(--line-3); }
   .panel__foot { display: flex; justify-content: flex-end; gap: var(--s-2); padding: var(--s-3) var(--s-5); border-top: 1px solid var(--line-1); }
   .tabs { display: flex; gap: var(--s-5); padding: 0 var(--s-5); border-bottom: 1px solid var(--line-1); }
-  .tab { padding: var(--s-3) 0; color: var(--ink-2); font-size: var(--fs-13); position: relative; transition: color var(--d-base) var(--ease); }
+  .tab { padding: var(--s-3) 0; color: var(--ink-2); font-size: var(--fs-14); position: relative; transition: color var(--d-base) var(--ease); }
   .tab[aria-selected="true"] { color: var(--ink-full); }
   .tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--ink-full); }
   .form { padding: var(--s-5); display: grid; gap: var(--s-3); }

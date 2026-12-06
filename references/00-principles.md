@@ -44,7 +44,7 @@ Ten laws, each with the reason it exists and the failure it prevents. Read this 
 
 ## 6. Square is the default
 
-**Law.** Radius 0 for surfaces, 12px for the "leaf" shape, 38px for pills. Nothing else.
+**Law.** Radius 0 for surfaces, 12px for the "leaf" shape, 38px for pills, 50% for status dots of 8px or less. Nothing else.
 
 **Why.** Rounded corners are a semantic, not a default. A square panel reads as a place; a 12px leaf reads as a token; a 38px pill reads as an action. When everything is 16px, the eye stops distinguishing places from actions.
 
@@ -60,7 +60,7 @@ Ten laws, each with the reason it exists and the failure it prevents. Read this 
 
 ## 8. Texture beats gradient
 
-**Law.** Backgrounds are photographs (wood, paper, concrete) darkened to 8–15% brightness, optionally blurred. CSS gradients are only for light falloff, never for "atmosphere".
+**Law.** Backgrounds are photographs (wood, paper, concrete) **or a procedural material** (SVG turbulence, noise, grain) darkened to 8–15% brightness, optionally blurred. CSS gradients are only for light falloff, never for "atmosphere".
 
 **Why.** A real photograph carries micro-structure that no CSS gradient reproduces; at low luminance it reads as material instead of effect. iirose ships a wood-grain wallpaper behind nearly every screen, and it is doing most of the perceived quality work.
 
@@ -68,9 +68,9 @@ Ten laws, each with the reason it exists and the failure it prevents. Read this 
 
 ## 9. State is opacity
 
-**Law.** hover .7, active .1, disabled .35, selected = hairline + full ink.
+**Law.** hover .7, active .35, disabled .35, selected = hairline + full ink.
 
-**Why.** Opacity is reversible and background-agnostic. iirose's `.whoisTouch2` and buttons use exactly `.7` / `.1`. Colour changes then keep meaning: pink for female, blue for male, warm for highlight.
+**Why.** Opacity is reversible and background-agnostic. iirose's `.whoisTouch2` and buttons use exactly `.7` / `.1`; this system keeps hover .7 but raises press to .35, because .1 on a 150 ms press reads as a flicker rather than a press. Colour changes then keep meaning: pink for female, blue for male, warm for highlight.
 
 **Failure prevented.** Hover states that shift hue and make buttons look like links.
 

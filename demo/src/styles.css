@@ -51,7 +51,7 @@ body { min-height: 100dvh; background: transparent; overflow-x: clip; }
 .mark:hover { color: var(--ink-full); }
 .topbar__nav { display: flex; align-items: center; gap: 24px; }
 .topbar__nav a {
-  font-size: var(--fs-13);
+  font-size: var(--fs-14);
   color: var(--ink-2);
   transition: color var(--d-fast) var(--ease);
 }
@@ -114,7 +114,7 @@ body { min-height: 100dvh; background: transparent; overflow-x: clip; }
   font-size: clamp(40px, 6.4vw, 64px);
   font-weight: 500;
   line-height: 1.18;
-  letter-spacing: var(--track-display);
+  letter-spacing: var(--track-display-cjk);
   color: var(--ink-full);
   animation: enter-up var(--d-slow) var(--ease) 60ms both;
 }
@@ -224,7 +224,7 @@ body { min-height: 100dvh; background: transparent; overflow-x: clip; }
 .contact__mail:hover { opacity: .75; border-color: var(--line-3); }
 .contact__gh { font-size: var(--fs-14); color: var(--ink-2); transition: color var(--d-fast) var(--ease); }
 .contact__gh:hover { color: var(--ink-full); }
-.contact__note { max-width: 60ch; margin: var(--s-6) 0 0; font-size: var(--fs-13); color: var(--ink-3); }
+.contact__note { max-width: 60ch; margin: var(--s-6) 0 0; font-size: var(--fs-14); color: var(--ink-3); }
 .contact__note a { border-bottom: 1px solid var(--line-2); transition: color var(--d-fast) var(--ease); }
 .contact__note a:hover { color: var(--ink-1); }
 
@@ -239,6 +239,11 @@ body { min-height: 100dvh; background: transparent; overflow-x: clip; }
   border-top: 1px solid var(--line-1);
   font-size: var(--fs-12);
   color: var(--ink-3);
+}
+
+@media (max-width: 1080px) {
+  .shell { width: calc(100% - 48px); }
+  .foot { width: calc(100% - 48px); }
 }
 
 @media (max-width: 720px) {

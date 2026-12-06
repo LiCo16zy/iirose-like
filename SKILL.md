@@ -10,12 +10,16 @@ A working design system distilled from **iirose.com** (蔷薇花园), a Chinese 
 
 This skill turns those observations into build rules an agent can execute without taste supervision.
 
+## Precedence
+
+**Laws > recipes > examples.** If a component recipe in `references/05-components.md` seems to violate a law here, the law wins and the recipe is a bug — say so instead of inventing a workaround. Numbers in this file and `assets/tokens.css` are identical; when they disagree, tokens.css wins.
+
 ## What this is
 
 - A **portable design constitution**: ten laws with hard numbers, not mood words.
-- A **token set** (~~~assets/tokens.css~~~) that is small enough to memorise.
-- **Component recipes** for the surfaces that carry most interfaces: panel, message row, pill button, glass input, toast, empty state, hero.
-- A **review gate** (~~~references/06-review.md~~~) that catches the failures agents usually ship.
+- A **token set** (`assets/tokens.css`) small enough to memorise.
+- **Component recipes** for the surfaces that carry most interfaces: panel, row, pill button, glass input, toast, empty state, hero.
+- A **review gate** (`references/06-review.md`) that catches the failures agents usually ship.
 
 ## When to use
 
@@ -27,24 +31,46 @@ Do not use it for playful/childlike brands, dense data tables, or marketing page
 
 ## The ten laws
 
-1. **One curve rules everything.** `--ease: cubic-bezier(.19, 1, .22, 1)` on every transition. A second easing is allowed only for drag or spring physics.
-2. **Time is scaled, never invented.** Duration tokens are nominal × 0.5. Feedback ≤ 250 ms, entrance 500 ms, nothing above 700 ms.
-3. **Ink, not gray.** Text is white at .75 /.5 /.35. Never a gray hex on black — opacity keeps contrast relationship intact across backgrounds.
+1. **One curve rules everything.** `--ease: cubic-bezier(.19, 1, .22, 1)` on every transition and animation. A second easing is allowed only for drag or spring physics.
+2. **Time is scaled, never invented.** Durations come from `--d-fast` 150 / `--d-base` 250 / `--d-slow` 500, ceiling `--d-max` 700. The ceiling applies to a single transition; animation **delays** (e.g. 40 ms stagger) are scheduling, not duration.
+3. **Ink, not gray.** Text is white at .75 /.5 /.35. Never a gray hex — opacity keeps the text/background relationship intact across surfaces.
 4. **Elevation is one function.** `0 0 Npx rgba(0,0,0,.12), 0 Npx Npx rgba(0,0,0,.24)` with N ∈ {0.5, 1, 2, 3, 4}. No coloured shadows, no glow.
-5. **Hairlines carry structure.** 1px at `rgba(255,255,255,.08–.16)`. Dividers are geometry; they never become decoration.
-6. **Square is the default.** Radius 0 for surfaces, 12px for the leaf shape, 38px for pills. Rounding is a decision, not a default.
-7. **Glass is a plane.** One rgba fill plus blur. No multi-stop gradients on chrome, no frosted cards on frosted cards.
-8. **Texture beats gradient.** A photograph at 8–15% opacity, darkened and desaturated, is the background. CSS gradients only for light falloff.
-9. **State is opacity.** hover .7, active .1, disabled .35. Colour changes are reserved for meaning (gender, status, warning).
+5. **Hairlines carry structure.** 1px at `rgba(255,255,255,.08–.16)`. Borders are geometry; they never become decoration.
+6. **Square is the default.** Radius 0 for surfaces, 12px leaf, 38px pill, and 50% only on status dots ≤ 8px. Rounding is a decision, not a default.
+7. **Glass is a plane — and it needs something behind it.** One `--glass` fill plus blur, used only when a material (photograph or texture) sits behind. On an opaque panel, glass degrades to `--c-surface-2` + hairline, no blur. No multi-stop gradients on chrome.
+8. **Texture beats gradient.** Background is a photograph **or a procedural material** (SVG turbulence, noise, grain), attenuated to 8–15% brightness. CSS gradients only for light falloff.
+9. **State is opacity.** hover .7, active .35, disabled .35, selected = hairline + full ink. (iirose measured .1 on press; that reads as a flicker, so this system raises it.) Colour changes are reserved for meaning.
 10. **Motion enters, never performs.** Content fades and translates on mount. The only loop allowed is ambient weather at ≤ 8% opacity.
 
 ## Workflow
 
-1. **Pick a mode.** `noir` (black + photograph) or `paper` (light + wood/linen). Never mix.
+1. **Pick a mode.** `noir` (black + material) or `paper` (light + material). Never mix.
 2. **Load the tokens.** Copy `assets/tokens.css`; do not invent new colours, shadows or durations.
-3. **Set the rails.** 40px header/footer rails, 12/24 spacing rhythm, content max 980–1200px.
+3. **Set the rails.** 40px header/footer rails, 12/24 spacing rhythm, content 980 / 1200, gutter 20 / 24 / 48 by breakpoint.
 4. **Compose from recipes.** Panel → rows → controls. Every surface is a panel; every panel has a 40px rail.
 5. **Run the gate.** All ten checks in `references/06-review.md` must pass before you show the result.
+
+## Type roles (this replaces "at most three sizes")
+
+Per screen, count **roles**, not raw values:
+
+| Role | Values | May appear |
+|---|---|---|
+| label | 12px, tracking .12em | once per region (rails, eyebrows, tags) |
+| body | 14px, or 13px in dense rows | once; 13 and 14 never on the same screen |
+| display | 24 / 32 / 40 / 64px | once per screen |
+
+A Hero with 12 + 16 + 64 is three roles; add a 13 px button and it is four — so buttons and chips use **label (12)**, not 13. A section title at 24 belongs to the display role, so it must not appear beside a 64 on the same screen.
+
+Buttons, chips, tags: 12px. Nav and footer: 12px or 14px (chrome, not content).
+
+## CJK tracking
+
+`--track-display: -.02em` is for **Latin** display only. Chinese/Japanese/Korean display uses `--track-display-cjk` (0 to .02em) — negative tracking on CJK crushes strokes. Body CJK line-height 1.7–1.8.
+
+## Icons
+
+One source only: an icon font (iirose ships Material Design Icons, `font-family: md`) or inline SVG with 1.5px stroke. Sizes 16 or 20. Emoji are never the icon system.
 
 ## Hard numbers
 
@@ -53,13 +79,15 @@ Do not use it for playful/childlike brands, dense data tables, or marketing page
 | Surface | `#000` base, `#101010` `#202020` `#303030` `#404040` `#505050` steps |
 | Ink | `rgba(255,255,255,.75)` primary, `.5` secondary, `.35` tertiary, `.7` icon |
 | Hairline | `rgba(255,255,255,.08)` faint, `.12` visible, `.16` active |
+| Glass | `rgba(255,255,255,.05)` + `blur(12px)`, only over material |
 | Elevation | `0 0 Npx rgba(0,0,0,.12), 0 Npx Npx rgba(0,0,0,.24)`, N = .5–4 |
-| Radius | `0` surface, `12px` leaf, `38px` pill |
+| Radius | `0` surface, `12px` leaf, `38px` pill, `50%` dot ≤ 8px |
 | Spacing | 4 / 8 / 12 / 16 / 24 / 40 / 80 |
-| Type | 12 / 14 / 16 / 20 / 24 / 40 / 64 px, line-height 1.5–1.75 |
-| Tracking | labels `.12em`, display `-.02em`, body `0` |
-| Duration | 150 / 250 / 500 / 700 ms (already halved) |
-| Accent | `#FF0070` female, `#4EBBF9` male, `#FFC48F` highlight — use at most one |
+| Type | 12 / 14 / 16 / 24 / 32 / 40 / 64 px, line-height 1.5–1.75 |
+| Tracking | labels `.12em`, Latin display `-.02em`, CJK display `0` |
+| Duration | 150 / 250 / 500 ms, ceiling 700 ms |
+| Gutter | 20px < 720, 24px 720–1080, 48px > 1080 |
+| Accent | `#FF0070` female, `#4EBBF9` male, `#FFC48F` highlight — at most one |
 
 ## Anti-patterns (instant reject)
 
@@ -79,8 +107,8 @@ SKILL.md                     this file: laws, workflow, gate
 references/00-principles.md  why each law exists, with evidence
 references/01-tokens.md      full token table and derivation
 references/02-motion.md      curves, durations, entrance patterns, 3D panel
-references/03-layout.md      rails, grids, density, responsive rules
-references/04-type-color.md  scale, tracking, contrast maths, text-on-image
+references/03-layout.md      rails, grids, gutters, material, responsive
+references/04-type-color.md  roles, tracking, contrast maths, text-on-image
 references/05-components.md  copy-paste recipes
 references/06-review.md      the gate
 references/07-sources.md     evidence, links, copyright
@@ -91,4 +119,4 @@ demo/                        a page built with this system
 
 ## Review gate
 
-A page ships only if all ten checks pass. If a check fails, fix the page — never relax the check. See `references/06-review.md` for the pass criteria and the self-critique prompt.
+A page ships only if all ten checks pass. If a check fails, fix the page — never relax the check. See `references/06-review.md` for pass criteria and the self-critique prompt.

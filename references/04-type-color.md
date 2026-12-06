@@ -1,5 +1,17 @@
 # 04 — Type and colour
 
+## Type roles (count these, not raw sizes)
+
+A screen may use **three roles**, not three arbitrary values:
+
+```
+label    12px, tracking .12em     rails, eyebrows, tags, buttons, chips
+body     14px (or 13px in dense rows — replaces 14, never beside it)
+display  20 / 24 / 32 / 40 / 64px   one per screen (20 for list titles)
+```
+
+A hero with 12 + 16 + 64 is three roles. Adding a 13px button makes it four; buttons therefore use label (12). A 24px section title is display, so it cannot share a screen with a 64px display.
+
 ## Type scale usage
 
 ```
@@ -17,7 +29,8 @@ Rules:
 
 - **Two sizes per screen.** A page has one display or page title, and body. Section titles may add a third. Four sizes means the hierarchy is being propped up by scale instead of spacing.
 - **Labels are small and spaced.** 12px with `.12em` tracking reads as a label; 13px with no tracking reads as small text. The distinction is what makes a dense UI legible.
-- **Display tracking is negative.** Above 40px, `-.02em` keeps the line from falling apart; below 24px, never use negative tracking.
+- **Display tracking is negative for Latin only.** Above 40px, `-.02em` keeps a Latin line from falling apart — use `--track-display`. CJK display uses `--track-display-cjk` (0 to .02em): negative tracking on Chinese crushes strokes and looks broken. Below 24px, never use negative tracking.
+- **Buttons are labels.** 12px with tracking, not 13 or 14.
 - **Numbers are tabular.** `font-variant-numeric: tabular-nums` anywhere a value changes.
 
 ## CJK specifics

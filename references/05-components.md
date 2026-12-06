@@ -1,10 +1,10 @@
 # 05 — Components
 
-Copy these. They assume `assets/tokens.css` is loaded.
+Copy these. They assume `assets/tokens.css` is loaded, and they obey the type-role system in `04-type-color.md` (label 12 / body 14 / display 20+).
 
 ## Panel
 
-The base surface. 40px rail, 1px hairline, z-1.
+The base surface. 40px rail, 1px hairline, z-1, body padding 24.
 
 ```html
 <section class="panel">
@@ -43,13 +43,14 @@ The base surface. 40px rail, 1px hairline, z-1.
   letter-spacing: var(--track-label);
   color: var(--ink-2);
   text-transform: uppercase;
+  flex: 1;
 }
 .panel__body { padding: var(--s-5); }
 ```
 
 ## Row list
 
-For messages, settings items, search results. 40px is the minimum; 64px when there is a meta line.
+For messages, settings items, search results. 40px minimum; 64px with a meta line.
 
 ```html
 <li class="row">
@@ -69,15 +70,15 @@ For messages, settings items, search results. 40px is the minimum; 64px when the
   border-bottom: 1px solid var(--line-1);
   transition: background-color var(--d-fast) var(--ease);
 }
-.row:hover { background: var(--c-surface-2); }
+@media (hover: hover) { .row:hover { background: var(--c-surface-2); } }
 .row__face { width: 32px; height: 32px; border-radius: 0; filter: grayscale(1); }
 .row__meta { display: flex; gap: var(--s-2); align-items: baseline; }
-.row__name { color: var(--ink-full); font-size: var(--fs-13); }
-.row__meta time { color: var(--ink-3); font-size: var(--fs-12); }
-.row__text { margin: 0; color: var(--ink-1); }
+.row__name { color: var(--ink-full); font-size: var(--fs-14); }
+.row__meta time { color: var(--ink-3); font-size: var(--fs-12); font-variant-numeric: tabular-nums; }
+.row__text { margin: 0; color: var(--ink-1); font-size: var(--fs-14); }
 ```
 
-Avatars are square and desaturated. Round avatars are allowed only in a user profile header, never in a list — the list must read as a ledger.
+Dense variant: replace **both** 14px values with `--fs-13`; never mix 13 and 14 on one screen. Avatars are square and desaturated; round avatars only in a profile header.
 
 ## Pill button
 
@@ -88,12 +89,12 @@ Avatars are square and desaturated. Round avatars are allowed only in a user pro
   border: 1px solid var(--line-2);
   border-radius: var(--r-pill);
   color: var(--ink-1);
-  font-size: var(--fs-13);
-  transition: opacity var(--d-fast) var(--ease),
-              border-color var(--d-fast) var(--ease);
+  font-size: var(--fs-12);
+  letter-spacing: var(--track-label);
+  transition: opacity var(--d-fast) var(--ease), border-color var(--d-fast) var(--ease);
 }
 .btn:hover { opacity: .7; border-color: var(--line-3); }
-.btn:active { opacity: .1; }
+.btn:active { opacity: .35; }
 .btn--primary { color: var(--ink-full); border-color: var(--line-3); }
 ```
 
@@ -113,24 +114,35 @@ A primary button is the same button with brighter ink and border — never a fil
 .chip--female { border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); }
 ```
 
-## Glass input
+## Glass input — two variants
+
+Glass needs a material behind it. Over an opaque panel, the blur samples nothing: use the solid variant.
+
+**A. Over material (wallpaper / photo):**
 
 ```css
 .input-bar {
   display: flex; align-items: center; gap: var(--s-3);
   padding: 0 var(--s-5); height: 56px;
-  background: rgba(255,255,255,.05);
+  background: var(--glass);
   border: 1px solid var(--line-1);
-  backdrop-filter: blur(12px) saturate(.8);
+  backdrop-filter: blur(var(--glass-blur)) saturate(.8);
 }
-.input-bar input {
-  flex: 1; height: 100%;
-  color: var(--ink-1); caret-color: var(--ink-full);
-}
+.input-bar input { flex: 1; height: 100%; color: var(--ink-1); caret-color: var(--ink-full); }
 .input-bar input::placeholder { color: var(--ink-3); }
 ```
 
-One glass surface per screen. If the input sits on a panel, drop the blur and keep the fill.
+**B. On a panel (opaque):**
+
+```css
+.input-bar--solid {
+  background: var(--c-surface-2);
+  border: 1px solid var(--line-1);
+  backdrop-filter: none;
+}
+```
+
+One glass surface per screen. Never nest glass in glass.
 
 ## Tabs
 
@@ -138,7 +150,7 @@ One glass surface per screen. If the input sits on a panel, drop the blur and ke
 .tabs { display: flex; gap: var(--s-5); border-bottom: 1px solid var(--line-1); }
 .tab {
   position: relative; padding: 0 0 var(--s-2);
-  color: var(--ink-2); font-size: var(--fs-13);
+  color: var(--ink-2); font-size: var(--fs-14);
   transition: color var(--d-base) var(--ease);
 }
 .tab[aria-selected="true"] { color: var(--ink-full); }
@@ -159,11 +171,13 @@ One glass surface per screen. If the input sits on a panel, drop the blur and ke
   background: var(--c-surface-2);
   border: 1px solid var(--line-2);
   box-shadow: var(--z-2);
-  opacity: 0;
+  opacity: 0; pointer-events: none;
   transition: opacity var(--d-base) var(--ease), transform var(--d-base) var(--ease);
 }
 .toast[data-open="true"] { opacity: 1; transform: translate(-50%, 0); }
 ```
+
+Dismiss after 1600 ms. No height animation; see `02-motion.md` for the optional status rail.
 
 ## Hero statement
 
@@ -183,26 +197,34 @@ One glass surface per screen. If the input sits on a panel, drop the blur and ke
 }
 .hero__display {
   margin: 0; font-size: clamp(32px, 6vw, 64px);
-  line-height: 1.15; letter-spacing: var(--track-display);
+  line-height: 1.18; letter-spacing: var(--track-display);
   font-weight: 500; color: var(--ink-full);
 }
 .hero__lead { margin: var(--s-5) 0 0; max-width: 46ch; color: var(--ink-2); font-size: var(--fs-16); }
+/* CJK display: letter-spacing: var(--track-display-cjk); */
 ```
+
+Hero = label + display + lead: three roles, no more. If you need a section title at 24 on the same screen, drop the 64 to 40 and keep one display.
 
 ## Empty state
 
 ```html
-<div class="empty"><span class="empty__glyph">◌</span><p>Nothing here yet.</p></div>
+<div class="empty"><span class="empty__glyph" aria-hidden="true">◌</span><p>Nothing here yet.</p></div>
 ```
 
 ```css
-.empty { display: grid; place-items: center; gap: var(--s-3); padding: var(--s-7) 0; color: var(--ink-3); }
+.empty { display: grid; place-items: center; gap: var(--s-3); padding: var(--s-7) 0; color: var(--ink-3); font-size: var(--fs-14); }
 .empty__glyph { font-size: 24px; opacity: .5; }
 ```
+
+## Icons
+
+One source: icon font (`font-family: md`) or inline SVG, 1.5px stroke, 16 or 20px. If you have no icon set, use a geometric glyph (◈ ◌ ↗) — never emoji, never mixed sets.
 
 ## Anti-recipes
 
 - Card with 16px radius + coloured shadow + gradient border.
 - Button with three states defined by three background colours.
-- Modal with both a scrim blur and a backdrop blur and a shadow.
+- Modal with scrim blur + backdrop blur + shadow at once.
 - Icon set mixing emoji, SVG and a glyph font.
+- Glass input on a glass panel.

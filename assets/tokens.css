@@ -27,6 +27,10 @@
   --line-3: rgba(255, 255, 255, .16);
   --line-dark: rgba(0, 0, 0, .16);
 
+  /* ---- glass: only over a material, never over an opaque panel ---- */
+  --glass: rgba(255, 255, 255, .05);
+  --glass-blur: 12px;
+
   /* ---- accents: semantic only, one per screen ---- */
   --accent: #ff0070;
   --accent-2: #4ebbf9;
@@ -39,10 +43,11 @@
   --z-3: 0 0 3px rgba(0, 0, 0, .12), 0 3px 3px rgba(0, 0, 0, .24);
   --z-4: 0 0 4px rgba(0, 0, 0, .12), 0 4px 4px rgba(0, 0, 0, .24);
 
-  /* ---- radius: three meanings ---- */
+  /* ---- radius: four meanings, nothing else ---- */
   --r-0: 0;
   --r-leaf: 12px;
   --r-pill: 38px;
+  --r-dot: 50%; /* only on status dots <= 8px */
 
   /* ---- spacing rhythm ---- */
   --s-1: 4px;
@@ -53,21 +58,28 @@
   --s-6: 40px;
   --s-7: 80px;
 
+  /* ---- layout ---- */
+  --rail: 40px;
+  --content: 980px;
+  --gutter: 48px;
+
   /* ---- type ---- */
   --font-sans: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, "Noto Sans SC", sans-serif;
   --font-mono: "SF Mono", "JetBrains Mono", Consolas, "Liberation Mono", monospace;
   --fs-12: 12px;
-  --fs-13: 13px;
+  --fs-13: 13px; /* dense-row body only: replaces 14px, never accompanies it */
   --fs-14: 14px;
   --fs-16: 16px;
   --fs-20: 20px;
   --fs-24: 24px;
+  --fs-32: 32px;
   --fs-40: 40px;
   --fs-64: 64px;
   --lh-tight: 1.25;
   --lh-body: 1.7;
   --track-label: .12em;
-  --track-display: -.02em;
+  --track-display: -.02em;      /* Latin display only */
+  --track-display-cjk: 0em;     /* CJK display: 0 to .02em, never negative */
 
   /* ---- motion: one curve ---- */
   --ease: cubic-bezier(.19, 1, .22, 1);
@@ -75,10 +87,6 @@
   --d-base: 250ms;
   --d-slow: 500ms;
   --d-max: 700ms;
-
-  /* ---- rails ---- */
-  --rail: 40px;
-  --content: 980px;
 }
 
 /* paper mode: same geometry, inverted ramp. Use data-mode="paper" on <html>. */
@@ -102,6 +110,8 @@
   --line-2: rgba(0, 0, 0, .12);
   --line-3: rgba(0, 0, 0, .18);
   --line-dark: rgba(255, 255, 255, .2);
+
+  --glass: rgba(0, 0, 0, .04);
 }
 
 * { box-sizing: border-box; }

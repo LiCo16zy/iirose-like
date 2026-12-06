@@ -38,6 +38,15 @@ Five steps, no more. Everything else is the same colour at an alpha. Measured fr
 
 Use 1px. On a 2x display a 1px hairline is already 2 device pixels; on a 1x display it is the minimum visible line. Never use 2px except for a progress bar.
 
+## Glass
+
+```
+--glass       rgba(255,255,255,.05)
+--glass-blur  12px
+```
+
+Glass is only legal when a **material** (photograph or procedural texture) sits behind it — that is what the blur samples. On an opaque panel the blur has nothing to sample and the surface turns into muddy grey: use `--c-surface-2` plus a hairline instead.
+
 ## Elevation
 
 ```
@@ -58,6 +67,7 @@ On black, a black shadow is invisible — that is the point. The shadow only sho
 0       surfaces, panels, inputs, images
 12px    "leaf" — chips, tags, small floating labels (1px outline, no fill)
 38px    pill — the only shape allowed for a button
+50%     status dots only, and only at 8px or below
 ```
 
 A pill button always pairs with the 1px hairline and 0 fill; contrast comes from ink and outline, not from a coloured fill.
@@ -69,17 +79,28 @@ A pill button always pairs with the 1px hairline and 0 fill; contrast comes from
 ## Type
 
 ```
-12px   labels, metadata, tracking .12em
+12px   labels, metadata, tracking .12em (also buttons, chips, tags)
 13px   dense rows
 14px   body (default)
 16px   lead paragraph
-20px   section title
-24px   page title
+20px   card / list title (counts as display role)
+24px   section title / page title (display role)
+32px   small display (mobile 64 → 32)
 40px   statement
 64px   display (one per page, max)
 ```
 
 Line-height: 1.25 for display, 1.5 for titles, 1.7 for body. Tracking: `.12em` on uppercase labels (this replaces letter-spacing hacks), `-.02em` on display sizes ≥ 40px so the headline reads as one mass.
+
+## Layout numbers
+
+```
+--rail     40px   panel header/footer height
+--content  980px  reading width (1200 for galleries)
+--gutter   48px   desktop page gutter; 24px at 720–1080, 20px below 720
+```
+
+These three numbers decide whether a page looks engineered. The rail is internal to a panel; the gutter is outside the content column; they never trade places.
 
 ## Motion
 
