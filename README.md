@@ -53,6 +53,10 @@ https://lico16zy.github.io/iirose-like/
 - `?mode=paper` 切浅色，`?motion=off` 关闭动效（截图/无障碍用）。
 - 演示页没有使用任何 iirose 素材：木纹是 SVG 噪声程序化生成的。
 
+## 冷启动验证
+
+`tests/` 里留着两个**没看过 demo** 的 agent 产出的页面与自检报告：只给它们 `SKILL.md` + `references/` + `tokens.css`，让它们分别做设置面板和落地页。两轮都跑出 10/10，并各自指出同一批文档矛盾（字号、玻璃、留白、Toast、材质），这些已全部修正。改动规则后可以用它们做回归。
+
 ## 研究笔记
 
 `research/` 放置了三份中文原始调研：前端实现与视觉令牌、插件体系、桌面端 Electron 壳。它们是本 skill 的证据来源，包含对原站代码的引用，仅作研究用途。
