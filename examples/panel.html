@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="noir">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iirose-like · components</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<style>
+  .backdrop { position: fixed; inset: 0; z-index: -1; }
+  .backdrop::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 1px, transparent 1px 7px),
+      radial-gradient(120% 90% at 18% 0%, rgba(255,255,255,.05), transparent 62%),
+      #050505;
+  }
+  .wrap { width: min(100% - 48px, 760px); margin-inline: auto; padding: 80px 0 120px; }
+  .eyebrow { font-size: var(--fs-12); letter-spacing: var(--track-label); color: var(--ink-3); margin: 0 0 var(--s-5); }
+  h1 { margin: 0; font-size: var(--fs-40); line-height: 1.2; letter-spacing: var(--track-display); font-weight: 500; color: var(--ink-full); }
+  .lead { margin: var(--s-4) 0 0; color: var(--ink-2); max-width: 52ch; }
+  .grid { margin-top: var(--s-7); display: grid; gap: var(--s-5); }
+  .panel { animation: enter-up var(--d-slow) var(--ease) both; }
+  .panel:nth-of-type(2) { animation-delay: 80ms; }
+  .panel:nth-of-type(3) { animation-delay: 160ms; }
+  @keyframes enter-up {
+    from { opacity: 0; transform: translate3d(0, 12px, 0); }
+    to { opacity: 1; transform: none; }
+  }
+  .panel { background: var(--c-surface-1); border: 1px solid var(--line-1); box-shadow: var(--z-1); }
+  .panel__rail { height: var(--rail); display: flex; align-items: center; gap: var(--s-3); padding: 0 var(--s-5); border-bottom: 1px solid var(--line-1); }
+  .panel__title { font-size: var(--fs-12); letter-spacing: var(--track-label); color: var(--ink-2); text-transform: uppercase; flex: 1; }
+  .panel__body { padding: var(--s-3) 0; }
+  .row { display: flex; gap: var(--s-3); padding: var(--s-3) var(--s-5); align-items: flex-start; transition: background-color var(--d-fast) var(--ease); }
+  .row + .row { border-top: 1px solid var(--line-1); }
+  .row:hover { background: var(--c-surface-2); }
+  .face { width: 32px; height: 32px; background: var(--c-surface-3); flex: none; }
+  .main { min-width: 0; }
+  .meta { display: flex; gap: var(--s-2); align-items: baseline; }
+  .name { color: var(--ink-full); font-size: var(--fs-13); }
+  .time { color: var(--ink-3); font-size: var(--fs-12); font-variant-numeric: tabular-nums; }
+  .text { margin: 2px 0 0; color: var(--ink-1); font-size: var(--fs-14); }
+  .chips { display: flex; gap: var(--s-2); padding: var(--s-3) var(--s-5) var(--s-5); }
+  .chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border: 1px solid var(--line-2); border-radius: var(--r-leaf); font-size: var(--fs-12); color: var(--ink-2); }
+  .chip--f { border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); }
+  .chip--m { border-color: color-mix(in srgb, var(--accent-2) 45%, transparent); color: var(--accent-2); }
+  .btn { height: 32px; padding: 0 var(--s-5); border: 1px solid var(--line-2); border-radius: var(--r-pill); color: var(--ink-1); font-size: var(--fs-13); transition: opacity var(--d-fast) var(--ease), border-color var(--d-fast) var(--ease); }
+  .btn:hover { opacity: .7; border-color: var(--line-3); }
+  .btn:active { opacity: .1; }
+  .btn--primary { color: var(--ink-full); border-color: var(--line-3); }
+  .panel__foot { display: flex; justify-content: flex-end; gap: var(--s-2); padding: var(--s-3) var(--s-5); border-top: 1px solid var(--line-1); }
+  .tabs { display: flex; gap: var(--s-5); padding: 0 var(--s-5); border-bottom: 1px solid var(--line-1); }
+  .tab { padding: var(--s-3) 0; color: var(--ink-2); font-size: var(--fs-13); position: relative; transition: color var(--d-base) var(--ease); }
+  .tab[aria-selected="true"] { color: var(--ink-full); }
+  .tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--ink-full); }
+  .form { padding: var(--s-5); display: grid; gap: var(--s-3); }
+  .field { display: grid; gap: 6px; }
+  .field label { font-size: var(--fs-12); letter-spacing: var(--track-label); color: var(--ink-3); text-transform: uppercase; }
+  .field input { height: 40px; padding: 0 var(--s-3); background: var(--c-surface-2); border: 1px solid var(--line-1); color: var(--ink-1); font-size: var(--fs-14); transition: border-color var(--d-fast) var(--ease); }
+  .field input:focus { border-color: var(--line-3); }
+  .field input::placeholder { color: var(--ink-3); }
+  .toast { position: fixed; left: 50%; bottom: var(--s-5); transform: translate(-50%, 12px); min-width: 240px; max-width: 432px; padding: var(--s-3) var(--s-5); background: var(--c-surface-2); border: 1px solid var(--line-2); box-shadow: var(--z-2); opacity: 0; pointer-events: none; transition: opacity var(--d-base) var(--ease), transform var(--d-base) var(--ease); }
+  .toast[data-open="true"] { opacity: 1; transform: translate(-50%, 0); }
+  .foot { margin-top: var(--s-7); color: var(--ink-3); font-size: var(--fs-12); }
+</style>
+</head>
+<body>
+<div class="backdrop"></div>
+<main class="wrap">
+  <p class="eyebrow">IIROSE-LIKE · COMPONENT GALLERY</p>
+  <h1>一句话，两个层次，三处留白。</h1>
+  <p class="lead">每个表面都是一块面板：40px 的轨道、1px 的发丝线、一个参数化的阴影。下面是同一套规则拼出来的真实控件。</p>
+
+  <div class="grid">
+    <section class="panel">
+      <header class="panel__rail"><span class="panel__title">Messages</span><span class="time">13</span></header>
+      <div class="panel__body">
+        <div class="row">
+          <div class="face"></div>
+          <div class="main">
+            <div class="meta"><span class="name">muse0</span><span class="time">20:41</span></div>
+            <p class="text">壁纸换成木纹之后，整个房间安静了很多。</p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="face"></div>
+          <div class="main">
+            <div class="meta"><span class="name">七魂</span><span class="time">20:42</span></div>
+            <p class="text">因为底噪没了。</p>
+          </div>
+        </div>
+      </div>
+      <div class="chips"><span class="chip chip--f">♀ 房间 12</span><span class="chip chip--m">♂ 房间 8</span><span class="chip">在线 20</span></div>
+    </section>
+
+    <section class="panel">
+      <div class="tabs">
+        <button class="tab" aria-selected="true" data-tab="0">外观</button>
+        <button class="tab" aria-selected="false" data-tab="1">通知</button>
+      </div>
+      <div class="form">
+        <div class="field"><label>Display name</label><input placeholder="输入昵称" value="LiCo16zy"></div>
+        <div class="field"><label>Status</label><input placeholder="一句话状态"></div>
+      </div>
+      <div class="panel__foot">
+        <button class="btn" data-toast>取消</button>
+        <button class="btn btn--primary" data-toast>保存</button>
+      </div>
+    </section>
+  </div>
+
+  <p class="foot">Curve cubic-bezier(.19,1,.22,1) · 250ms · 一个阴影函数 · 三处留白</p>
+</main>
+<div class="toast" id="toast">已保存</div>
+<script>
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      document.querySelectorAll('.tab').forEach(function (x) { x.setAttribute('aria-selected', 'false') });
+      t.setAttribute('aria-selected', 'true');
+    });
+  });
+  var toast = document.getElementById('toast'), timer;
+  document.querySelectorAll('[data-toast]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      toast.setAttribute('data-open', 'true');
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.setAttribute('data-open', 'false') }, 1600);
+    });
+  });
+</script>
+</body>
+</html>

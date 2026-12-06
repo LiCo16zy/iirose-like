@@ -1,0 +1,140 @@
+/* iirose-like — design tokens
+   Derived from measurements of iirose.com (see references/07-sources.md).
+   MIT. Copy freely; do not add colours outside this file. */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- surface ramp: five steps, never more ---- */
+  --c-bg: #000;
+  --c-surface-1: #101010;
+  --c-surface-2: #202020;
+  --c-surface-3: #303030;
+  --c-surface-4: #404040;
+  --c-surface-5: #505050;
+
+  /* ---- ink: white at opacity, never gray hex ---- */
+  --ink-1: rgba(255, 255, 255, .75);
+  --ink-2: rgba(255, 255, 255, .5);
+  --ink-3: rgba(255, 255, 255, .35);
+  --ink-icon: rgba(255, 255, 255, .7);
+  --ink-full: #fff;
+  --ink-inverse: rgba(0, 0, 0, .75);
+
+  /* ---- hairlines: structure, not decoration ---- */
+  --line-1: rgba(255, 255, 255, .08);
+  --line-2: rgba(255, 255, 255, .12);
+  --line-3: rgba(255, 255, 255, .16);
+  --line-dark: rgba(0, 0, 0, .16);
+
+  /* ---- accents: semantic only, one per screen ---- */
+  --accent: #ff0070;
+  --accent-2: #4ebbf9;
+  --accent-warm: #ffc48f;
+
+  /* ---- elevation: one function, five steps ---- */
+  --z-0: 0 0 .5px rgba(0, 0, 0, .12), 0 .5px .5px rgba(0, 0, 0, .24);
+  --z-1: 0 0 1px rgba(0, 0, 0, .12), 0 1px 1px rgba(0, 0, 0, .24);
+  --z-2: 0 0 2px rgba(0, 0, 0, .12), 0 2px 2px rgba(0, 0, 0, .24);
+  --z-3: 0 0 3px rgba(0, 0, 0, .12), 0 3px 3px rgba(0, 0, 0, .24);
+  --z-4: 0 0 4px rgba(0, 0, 0, .12), 0 4px 4px rgba(0, 0, 0, .24);
+
+  /* ---- radius: three meanings ---- */
+  --r-0: 0;
+  --r-leaf: 12px;
+  --r-pill: 38px;
+
+  /* ---- spacing rhythm ---- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 40px;
+  --s-7: 80px;
+
+  /* ---- type ---- */
+  --font-sans: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, "Noto Sans SC", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", Consolas, "Liberation Mono", monospace;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-20: 20px;
+  --fs-24: 24px;
+  --fs-40: 40px;
+  --fs-64: 64px;
+  --lh-tight: 1.25;
+  --lh-body: 1.7;
+  --track-label: .12em;
+  --track-display: -.02em;
+
+  /* ---- motion: one curve ---- */
+  --ease: cubic-bezier(.19, 1, .22, 1);
+  --d-fast: 150ms;
+  --d-base: 250ms;
+  --d-slow: 500ms;
+  --d-max: 700ms;
+
+  /* ---- rails ---- */
+  --rail: 40px;
+  --content: 980px;
+}
+
+/* paper mode: same geometry, inverted ramp. Use data-mode="paper" on <html>. */
+[data-mode="paper"] {
+  color-scheme: light;
+  --c-bg: #f4f2ee;
+  --c-surface-1: #ffffff;
+  --c-surface-2: #ebe7e1;
+  --c-surface-3: #ddd8d0;
+  --c-surface-4: #cfc9c0;
+  --c-surface-5: #c1bab0;
+
+  --ink-1: rgba(0, 0, 0, .78);
+  --ink-2: rgba(0, 0, 0, .52);
+  --ink-3: rgba(0, 0, 0, .38);
+  --ink-icon: rgba(0, 0, 0, .62);
+  --ink-full: #000;
+  --ink-inverse: rgba(255, 255, 255, .75);
+
+  --line-1: rgba(0, 0, 0, .08);
+  --line-2: rgba(0, 0, 0, .12);
+  --line-3: rgba(0, 0, 0, .18);
+  --line-dark: rgba(255, 255, 255, .2);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--c-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--ink-1);
+  font-family: var(--font-sans);
+  font-size: var(--fs-14);
+  line-height: var(--lh-body);
+  overflow-wrap: break-word;
+  transition: background-color var(--d-base) var(--ease), color var(--d-base) var(--ease);
+}
+
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; background: transparent; border: 0; outline: none; }
+img { display: block; max-width: 100%; }
+
+::selection { color: var(--ink-full); background: rgba(0, 0, 0, .5); }
+
+:focus-visible { outline: 1px solid var(--line-3); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
