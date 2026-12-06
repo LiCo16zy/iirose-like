@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "updated": "2026-12-06",
+  "schema": {
+    "facets": [
+      "density",
+      "contrast",
+      "ornament",
+      "motion",
+      "radius",
+      "material",
+      "roles"
+    ],
+    "verdict": [
+      "like",
+      "meh",
+      "no",
+      null
+    ]
+  },
+  "parts": [
+    {
+      "id": "p01",
+      "name": "panel",
+      "source": "iirose.com/messages.html .panelHolderItem",
+      "facets": {
+        "density": 3,
+        "contrast": 3,
+        "ornament": 1,
+        "motion": 2,
+        "radius": "0",
+        "material": "flat",
+        "roles": 3,
+        "scale": 1
+      },
+      "shot": "parts/shots/p01.png",
+      "code": "parts/gallery.html?p=p01",
+      "verdict": null,
+      "uses": 0
+    },
+    {
+      "id": "p02",
+      "name": "message-row",
+      "source": "iirose.com 消息流 + 本项目改写",
+      "facets": {
+        "density": 4,
+        "contrast": 2,
+        "ornament": 0,
+        "motion": 3,
+        "radius": "0",
+        "material": "flat",
+        "roles": 2,
+        "scale": 1
+      },
+      "shot": "parts/shots/p02.png",
+      "code": "parts/gallery.html?p=p02",
+      "verdict": null,
+      "uses": 0
+    },
+    {
+      "id": "p03",
+      "name": "chips",
+      "source": "iirose 性别/人数胶囊",
+      "facets": {
+        "density": 5,
+        "contrast": 3,
+        "ornament": 2,
+        "motion": 1,
+        "radius": "leaf",
+        "material": "flat",
+        "roles": 2,
+        "scale": 1
+      },
+      "shot": "parts/shots/p03.png",
+      "code": "parts/gallery.html?p=p03",
+      "verdict": null,
+      "uses": 0
+    },
+    {
+      "id": "p04",
+      "name": "buttons",
+      "source": "iirose 胶囊按钮",
+      "facets": {
+        "density": 4,
+        "contrast": 2,
+        "ornament": 0,
+        "motion": 1,
+        "radius": "pill",
+        "material": "flat",
+        "roles": 2,
+        "scale": 1
+      },
+      "shot": "parts/shots/p04.png",
+      "code": "parts/gallery.html?p=p04",
+      "verdict": null,
+      "uses": 0
+    },
+    {
+      "id": "p05",
+      "name": "glass-input",
+      "source": "iirose 输入条（material 上采样）",
+      "facets": {
+        "density": 3,
+        "contrast": 2,
+        "ornament": 1,
+        "motion": 1,
+        "radius": "0",
+        "material": "glass",
+        "roles": 2,
+        "scale": 1
+      },
+      "shot": "parts/shots/p05.png",
+      "code": "parts/gallery.html?p=p05",
+      "verdict": null,
+      "uses": 0
+    },
+    {
+      "id": "p06",
+      "name": "toast",
+      "source": "iirose toast 改写",
+      "facets": {
+        "density": 3,
+        "contrast": 2,
+        "ornament": 1,
+        "motion": 2,
+        "radius": "0",
+        "material": "flat",
+        "roles": 2,
+        "scale": 1
+      },
+      "shot": "parts/shots/p06.png",
+      "code": "parts/gallery.html?p=p06",
+      "verdict": null,
+      "uses": 0
+    },
+    {
+      "id": "p07",
+      "name": "tabs",
+      "source": "iirose 面板切换",
+      "facets": {
+        "density": 4,
+        "contrast": 2,
+        "ornament": 0,
+        "motion": 2,
+        "radius": "0",
+        "material": "flat",
+        "roles": 2,
+        "scale": 1
+      },
+      "shot": "parts/shots/p07.png",
+      "code": "parts/gallery.html?p=p07",
+      "verdict": null,
+      "uses": 0
+    },
+    {
+      "id": "p08",
+      "name": "empty",
+      "source": "iirose 空状态",
+      "facets": {
+        "density": 1,
+        "contrast": 1,
+        "ornament": 0,
+        "motion": 0,
+        "radius": "0",
+        "material": "flat",
+        "roles": 2,
+        "scale": 1
+      },
+      "shot": "parts/shots/p08.png",
+      "code": "parts/gallery.html?p=p08",
+      "verdict": null,
+      "uses": 0
+    },
+    {
+      "id": "p09",
+      "name": "room-card",
+      "source": "本项目原创（房间标题）",
+      "facets": {
+        "density": 1,
+        "contrast": 3,
+        "ornament": 0,
+        "motion": 2,
+        "radius": "0",
+        "material": "flat",
+        "roles": 3,
+        "scale": 1
+      },
+      "shot": "parts/shots/p09.png",
+      "code": "parts/gallery.html?p=p09",
+      "verdict": null,
+      "uses": 0
+    },
+    {
+      "id": "p10",
+      "name": "dock",
+      "source": "本项目原创（门/图标栏）",
+      "facets": {
+        "density": 3,
+        "contrast": 3,
+        "ornament": 1,
+        "motion": 2,
+        "radius": "0",
+        "material": "flat",
+        "roles": 2,
+        "scale": 1
+      },
+      "shot": "parts/shots/p10.png",
+      "code": "parts/gallery.html?p=p10",
+      "verdict": null,
+      "uses": 0
+    },
+    {
+      "id": "p11",
+      "name": "modal",
+      "source": "iirose 3D 面板改写为确认弹窗",
+      "facets": {
+        "density": 3,
+        "contrast": 3,
+        "ornament": 1,
+        "motion": 3,
+        "radius": "0",
+        "material": "flat",
+        "roles": 3,
+        "scale": 1
+      },
+      "shot": "parts/shots/p11.png",
+      "code": "parts/gallery.html?p=p11",
+      "verdict": null,
+      "uses": 0
+    },
+    {
+      "id": "p12",
+      "name": "status-list",
+      "source": "iirose 房间列表",
+      "facets": {
+        "density": 4,
+        "contrast": 3,
+        "ornament": 1,
+        "motion": 1,
+        "radius": "dot",
+        "material": "flat",
+        "roles": 2,
+        "scale": 1
+      },
+      "shot": "parts/shots/p12.png",
+      "code": "parts/gallery.html?p=p12",
+      "verdict": null,
+      "uses": 0
+    }
+  ],
+  "pages": []
+}

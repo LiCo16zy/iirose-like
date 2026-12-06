@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>taste · parts</title>
+<link rel="stylesheet" href="../../assets/tokens.css">
+<style>
+  html, body { height: 100%; }
+  body { margin: 0; background: #050505; overflow: hidden; }
+  .stage {
+    width: 640px; height: 360px;
+    margin: 0 auto;
+    display: grid; place-items: center;
+    background:
+      radial-gradient(120% 90% at 30% 0%, rgba(255,255,255,.04), transparent 60%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 1px, transparent 1px 8px),
+      #070606;
+  }
+  .part { width: 520px; }
+
+  /* p01 panel */
+  .panel { background: var(--c-surface-1); border: 1px solid var(--line-1); box-shadow: var(--z-1); }
+  .rail { height: 40px; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 1px solid var(--line-1); }
+  .rail__title { flex: 1; font-size: 12px; letter-spacing: .12em; color: var(--ink-2); }
+  .rail__btn { color: var(--ink-icon); font-size: 14px; }
+  .pbody { padding: 20px; display: grid; gap: 12px; }
+  .pfoot { height: 40px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 0 20px; border-top: 1px solid var(--line-1); }
+
+  .btn { height: 32px; padding: 0 20px; border: 1px solid var(--line-2); border-radius: var(--r-pill); color: var(--ink-1); font-size: 12px; letter-spacing: .06em; cursor: pointer; transition: opacity 150ms var(--ease); }
+  .btn:hover { opacity: .7; }
+  .btn:active { opacity: .35; }
+  .btn--on { color: var(--ink-full); border-color: var(--line-3); }
+
+  /* p02 message */
+  .msg { display: flex; gap: 12px; padding: 8px 0; }
+  .msg__face { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border: 1px solid var(--line-2); font-size: 12px; color: var(--ink-2); background: rgba(255,255,255,.03); }
+  .msg__meta { display: flex; gap: 8px; align-items: baseline; }
+  .msg__name { font-size: 14px; color: var(--ink-full); }
+  .msg__meta time { font-size: 12px; color: var(--ink-2); }
+  .msg__text { margin: 2px 0 0; font-size: 14px; color: var(--ink-1); }
+
+  /* p03 chips */
+  .chips { display: flex; gap: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border: 1px solid var(--line-2); border-radius: var(--r-leaf); font-size: 12px; color: var(--ink-2); }
+  .chip--f { border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); }
+  .chip--m { border-color: color-mix(in srgb, var(--accent-2) 45%, transparent); color: var(--accent-2); }
+
+  /* p05 input */
+  .inputbar { display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 8px 0 16px; background: var(--glass); border: 1px solid var(--line-2); backdrop-filter: blur(12px) saturate(.8); }
+  .inputbar input { flex: 1; height: 100%; font-size: 14px; color: var(--ink-1); background: transparent; border: 0; outline: none; }
+  .inputbar input::placeholder { color: var(--ink-3); }
+  .send { width: 36px; height: 36px; border-radius: var(--r-pill); color: var(--ink-2); display: grid; place-items: center; }
+
+  /* p06 toast */
+  .toast { width: 300px; padding: 12px 20px; background: var(--c-surface-2); border: 1px solid var(--line-2); box-shadow: var(--z-2); font-size: 13px; color: var(--ink-1); }
+
+  /* p07 tabs */
+  .tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--line-1); }
+  .tab { position: relative; padding: 0 0 10px; font-size: 14px; color: var(--ink-2); }
+  .tab--on { color: var(--ink-full); }
+  .tab--on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--ink-full); }
+
+  /* p08 empty */
+  .empty { display: grid; place-items: center; gap: 10px; padding: 40px 0; color: var(--ink-2); font-size: 14px; }
+  .empty span { font-size: 24px; opacity: .55; }
+
+  /* p09 room card */
+  .roomcard { text-align: center; }
+  .roomcard__k { margin: 0; font-size: 12px; letter-spacing: .2em; color: var(--ink-3); }
+  .roomcard__t { margin: 10px 0 0; font-size: 32px; font-weight: 500; color: var(--ink-full); letter-spacing: 0; }
+  .roomcard__h { margin: 8px 0 0; font-size: 12px; color: var(--ink-2); }
+
+  /* p10 dock */
+  .dock { display: flex; gap: 4px; }
+  .dock button { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border: 1px solid transparent; color: var(--ink-2); font-size: 12px; }
+  .dock button.on { color: var(--ink-full); border-color: var(--line-2); background: rgba(255,255,255,.03); }
+  .dock b { font-weight: 400; font-size: 14px; }
+
+  /* p11 modal */
+  .modal-wrap { position: relative; height: 260px; display: grid; place-items: center; background: rgba(0,0,0,.55); border: 1px solid var(--line-1); }
+  .modal { width: 360px; background: var(--c-surface-1); border: 1px solid var(--line-2); box-shadow: var(--z-3); }
+  .modal__rail { height: 40px; display: flex; align-items: center; padding: 0 20px; border-bottom: 1px solid var(--line-1); font-size: 12px; letter-spacing: .12em; color: var(--ink-2); }
+  .modal__body { padding: 20px; }
+  .modal__t { margin: 0; font-size: 20px; color: var(--ink-full); }
+  .modal__d { margin: 8px 0 0; font-size: 13px; color: var(--ink-2); }
+  .modal__foot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--line-1); }
+
+  /* p12 status list */
+  .status { display: grid; gap: 0; }
+  .status > div { display: flex; align-items: center; gap: 12px; height: 44px; border-bottom: 1px solid var(--line-1); font-size: 14px; color: var(--ink-1); }
+  .status i { width: 6px; height: 6px; border-radius: var(--r-dot); background: var(--ink-full); display: block; }
+  .status i.away { background: var(--ink-3); }
+  .status span { flex: 1; }
+  .status em { font-style: normal; font-size: 12px; color: var(--ink-2); }
+
+  .all { display: grid; grid-template-columns: repeat(4, 320px); gap: 1px; background: #151515; width: 1280px; margin: 0 auto; }
+  .all figure { margin: 0; background: #070606; height: 200px; position: relative; overflow: hidden; }
+  .all iframe { width: 640px; height: 360px; border: 0; transform: scale(.5); transform-origin: 0 0; }
+  .all figcaption { position: absolute; left: 8px; bottom: 6px; font-size: 10px; letter-spacing: .1em; color: #777; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const parts = {
+  p01: ['panel', `<div class="panel"><div class="rail"><span class="rail__title">ROOM SETTINGS</span><span class="rail__btn">×</span></div><div class="pbody"><div class="msg"><span class="msg__face">L</span><div><div class="msg__meta"><span class="msg__name">LiCo16zy</span><time>20:41</time></div><p class="msg__text">面板是房间的地板。</p></div></div></div><div class="pfoot"><button class="btn">取消</button><button class="btn btn--on">保存</button></div></div>`],
+  p02: ['message-row', `<div class="msg"><span class="msg__face">L</span><div><div class="msg__meta"><span class="msg__name">LiCo16zy</span><time>20:41</time></div><p class="msg__text">随便坐。这里是我用 iirose-like 的规则搭的房间。</p></div></div><div class="msg"><span class="msg__face">七</span><div><div class="msg__meta"><span class="msg__name">七魂</span><time>20:42</time></div><p class="msg__text">因为底噪没了。</p></div></div>`],
+  p03: ['chips', `<div class="chips"><span class="chip chip--f">♀ 房间 12</span><span class="chip chip--m">♂ 房间 8</span><span class="chip">在线 20</span></div>`],
+  p04: ['buttons', `<div class="chips"><button class="btn">取消</button><button class="btn btn--on">保存</button><button class="btn">更多</button></div>`],
+  p05: ['glass-input', `<div class="inputbar"><input placeholder="说点什么…"><div class="send">↗</div></div>`],
+  p06: ['toast', `<div class="toast">已保存，房间将在一分钟后刷新。</div>`],
+  p07: ['tabs', `<div class="tabs"><span class="tab tab--on">外观</span><span class="tab">通知</span><span class="tab">快捷键</span></div>`],
+  p08: ['empty', `<div class="empty"><span>◌</span><p>还没有人在这里说过话。</p></div>`],
+  p09: ['room-card', `<div class="roomcard"><p class="roomcard__k">蔷薇花园 · 001</p><p class="roomcard__t">LiCo16zy 的房间</p><p class="roomcard__h">左边是门，下面能说话。</p></div>`],
+  p10: ['dock', `<div class="dock"><button class="on"><b>◈</b>作品</button><button><b>◷</b>近况</button><button><b>✉</b>联系</button><button><b>◐</b>主题</button></div>`],
+  p11: ['modal', `<div class="modal-wrap"><div class="modal"><div class="modal__rail">删除房间</div><div class="modal__body"><p class="modal__t">删除「雨声与书页」？</p><p class="modal__d">12 位成员会立即离开，聊天记录保留 30 天。</p></div><div class="modal__foot"><button class="btn">取消</button><button class="btn">删除</button></div></div></div>`],
+  p12: ['status-list', `<div class="status"><div><i></i><span>雨声与书页</span><em>12</em></div><div><i class="away"></i><span>凌晨四点的海</span><em>3</em></div><div><i></i><span>空房间</span><em>0</em></div></div>`]
+};
+const app = document.getElementById('app');
+const q = new URLSearchParams(location.search);
+const p = q.get('p') || 'p01';
+if (p === 'all') {
+  document.body.style.overflow = 'auto';
+  const grid = document.createElement('div');
+  grid.className = 'all';
+  Object.entries(parts).forEach(([id, [name]]) => {
+    const fig = document.createElement('figure');
+    const f = document.createElement('iframe');
+    f.src = '?p=' + id;
+    fig.appendChild(f);
+    const cap = document.createElement('figcaption');
+    cap.textContent = id + ' · ' + name;
+    fig.appendChild(cap);
+    grid.appendChild(fig);
+  });
+  app.appendChild(grid);
+} else {
+  const part = parts[p];
+  const stage = document.createElement('div');
+  stage.className = 'stage';
+  const box = document.createElement('div');
+  box.className = 'part';
+  box.innerHTML = part[1];
+  stage.appendChild(box);
+  app.appendChild(stage);
+}
+</script>
+</body>
+</html>

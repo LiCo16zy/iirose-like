@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>taste · sampler</title>
+<link rel="stylesheet" href="../../assets/tokens.css">
+<style>
+  html, body { height: 100%; }
+  body { margin: 0; background: #000; overflow: hidden; }
+  .page {
+    height: 100dvh;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: var(--gap, 24px);
+    padding: var(--pad, 48px);
+    box-sizing: border-box;
+    background:
+      var(--mat, none),
+      radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,var(--light, .05)), transparent 60%);
+    color: var(--ink-1);
+  }
+  .head { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--line-2); padding-bottom: 12px; }
+  .eyebrow { margin: 0; font-size: 12px; letter-spacing: var(--track-label); color: var(--ink-3); }
+  .title { margin: 8px 0 0; font-size: var(--h1, 40px); font-weight: 500; letter-spacing: 0; color: var(--ink-full); }
+  .lead { margin: 12px 0 0; font-size: 14px; color: var(--ink-2); max-width: 42ch; }
+  .rows { margin-top: var(--section, 40px); }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding: var(--row-pad, 20px) 0; border-bottom: 1px solid var(--line-1); }
+  .row h3 { margin: 0 0 4px; font-size: 14px; font-weight: 400; color: var(--ink-full); }
+  .row p { margin: 0; font-size: 12px; color: var(--ink-2); }
+  .seg { display: flex; gap: 6px; }
+  .seg button { height: 28px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: var(--r-pill); color: var(--ink-2); font-size: 12px; background: transparent; }
+  .seg button[aria-pressed="true"] { color: var(--ink-full); border-color: var(--line-3); background: var(--seg-fill, transparent); }
+  .side { border-left: 1px solid var(--line-1); padding-left: 24px; }
+  .side h4 { margin: 0 0 12px; font-size: 12px; letter-spacing: var(--track-label); color: var(--ink-3); font-weight: 400; }
+  .card { padding: 20px; border: 1px solid var(--line-1); background: var(--c-surface-1); box-shadow: var(--z-1); }
+  .card p { margin: 0 0 8px; font-size: 13px; color: var(--ink-2); }
+  .card b { display: block; font-size: 20px; font-weight: 500; color: var(--ink-full); margin-bottom: 8px; }
+  .tag { display: inline-block; margin-top: 12px; padding: 4px 10px; border-radius: var(--r-leaf); border: 1px solid var(--line-2); font-size: 11px; letter-spacing: .1em; color: var(--ink-2); }
+  .foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; margin-top: var(--section, 40px); }
+  .btn { height: 32px; padding: 0 20px; border: 1px solid var(--line-2); border-radius: var(--r-pill); font-size: 12px; color: var(--ink-1); background: transparent; }
+  .v { font-size: 11px; letter-spacing: .12em; color: var(--ink-3); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="head">
+    <div>
+      <p class="eyebrow">ACCOUNT · 2026</p>
+      <h1 class="title">账号设置</h1>
+      <p class="lead">显示名、语言与在线状态。改完立即生效，其他人看到的是同一份数据。</p>
+    </div>
+    <span class="v" id="v"></span>
+  </header>
+
+  <section class="rows">
+    <div class="row"><div><h3>显示名</h3><p>其他成员看到的名字</p></div><div class="seg"><button aria-pressed="true">LiCo16zy</button><button>修改</button></div></div>
+    <div class="row"><div><h3>语言</h3><p>界面与通知的语言</p></div><div class="seg"><button aria-pressed="true">中文</button><button>English</button><button>日本語</button></div></div>
+    <div class="row"><div><h3>在线状态</h3><p>是否出现在在线列表</p></div><div class="seg"><button aria-pressed="true">在线</button><button>离开</button><button>勿扰</button></div></div>
+    <div class="row"><div><h3>快捷键</h3><p>发送消息与开关面板</p></div><div class="seg"><button aria-pressed="true">默认</button><button>自定义</button></div></div>
+  </section>
+
+  <aside class="side">
+    <h4>预览</h4>
+    <div class="card"><b>LiCo16zy</b><p>在线 · 花园 001</p><p>正在整理 Obsidian 里的文档。</p><span class="tag">NOIR</span></div>
+  </aside>
+
+  <footer class="foot"><span class="v">一条曲线 · 一个阴影函数 · 三个角色</span><div class="seg"><button>取消</button><button aria-pressed="true">保存</button></div></footer>
+</div>
+<script>
+const presets = {
+  '1': { name: 'baseline', gap: '24px', pad: '48px', h1: '40px', section: '40px', rowPad: '20px', light: '.05', mat: 'none', segFill: 'transparent' },
+  '2': { name: 'airy', gap: '40px', pad: '72px', h1: '32px', section: '64px', rowPad: '28px', light: '.025', mat: 'none', segFill: 'transparent' },
+  '3': { name: 'ornate', gap: '24px', pad: '48px', h1: '40px', section: '40px', rowPad: '20px', light: '.09', mat: 'url(/wood.svg)', segFill: 'rgba(255,255,255,.05)' },
+  '4': { name: 'sharp', gap: '16px', pad: '40px', h1: '40px', section: '32px', rowPad: '14px', light: '.02', mat: 'none', segFill: 'transparent' }
+};
+const v = new URLSearchParams(location.search).get('v') || '1';
+const p = presets[v] || presets['1'];
+const s = document.documentElement.style;
+s.setProperty('--gap', p.gap);
+s.setProperty('--pad', p.pad);
+s.setProperty('--h1', p.h1);
+s.setProperty('--section', p.section);
+s.setProperty('--row-pad', p.rowPad);
+s.setProperty('--light', p.light);
+s.setProperty('--mat', p.mat);
+s.setProperty('--seg-fill', p.segFill);
+document.getElementById('v').textContent = 'V' + v + ' · ' + p.name;
+</script>
+</body>
+</html>
