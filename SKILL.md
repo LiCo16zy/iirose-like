@@ -50,6 +50,18 @@ Do not use it for playful/childlike brands, dense data tables, or marketing page
 4. **Compose from recipes.** Panel → rows → controls. Every surface is a panel; every panel has a 40px rail.
 5. **Run the gate.** All ten checks in `references/06-review.md` must pass before you show the result.
 
+## The experience layer
+
+Ten laws make a page look quiet. They do not make it fun. If someone opens the result and it feels like a poster, the missing part is `references/08-experience.md`:
+
+- **Build a place, not a page** — a persistent scene + floating panels that push the scene, never a navigation.
+- **Answer within 100 ms** — every click, key and hover replies immediately (and with a sound).
+- **Sound is synthesized, 40–120 ms, −30 dB, mutable** — never a file, never a loop.
+- **One hidden reply** — one keyword easter egg; two is a gimmick.
+- **Ambient weather, not entertainment** — dust/petals ≤ 8% opacity, paused when hidden.
+
+A static page is the degenerate case of this system. The intended target is a room you can walk into.
+
 ## Type roles (this replaces "at most three sizes")
 
 Per screen, count **roles**, not raw values:
@@ -112,6 +124,7 @@ references/04-type-color.md  roles, tracking, contrast maths, text-on-image
 references/05-components.md  copy-paste recipes
 references/06-review.md      the gate
 references/07-sources.md     evidence, links, copyright
+references/08-experience.md  place, response, sound, weather, easter egg
 assets/tokens.css            the actual variables
 examples/panel.html          standalone component gallery
 demo/                        a page built with this system

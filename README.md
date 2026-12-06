@@ -21,6 +21,7 @@ references/
   05-components.md       可直接复制的组件
   06-review.md           十项验收清单
   07-sources.md          证据与版权
+  08-experience.md       体验层：房间、响应、声音、天气、彩蛋
 assets/tokens.css        全部变量
 assets/ref-room.png      现场截图（仅研究用途）
 examples/panel.html      组件画廊（单文件，可直接打开）
@@ -45,13 +46,20 @@ demo/                    用这套系统做出来的个人主页
 
 ## Demo
 
-`demo/` 是用这套系统做的个人主页，部署在 GitHub Pages：
+`demo/` 不是一张个人主页海报，而是一间**可以进的房间**，部署在 GitHub Pages：
 https://lico16zy.github.io/iirose-like/
 
-![demo](assets/demo-dark.png)
+![demo](assets/demo-room.png)
 
-- `?mode=paper` 切浅色，`?motion=off` 关闭动效（截图/无障碍用）。
-- 演示页没有使用任何 iirose 素材：木纹是 SVG 噪声程序化生成的。
+进去之后：
+
+- 左边五扇门：作品 / 近况 / 联系 / 主题 / 声音，打开会**推开**房间而不是跳转；
+- 下面能打字，回车发言，对方会回你（还会打字动画）；输入「樱花」有彩蛋；
+- 右上角切深浅色、关声音；声音是 WebAudio 现场合成的，没有音频文件；
+- 启动页 700ms，可点击跳过；空气里有尘埃，暂停在后台标签页。
+
+- `?boot=off` 跳过启动页，`?panel=works` 直接开某扇门，`?petals=1` 看樱花，`?mode=paper` 浅色，`?motion=off` 关动效。
+- 没有使用任何 iirose 素材：木纹是 SVG 噪声程序化生成的，音效是振荡器合成的。
 
 ## 冷启动验证
 
