@@ -35,6 +35,7 @@
   --accent: #ff0070;
   --accent-2: #4ebbf9;
   --accent-warm: #ffc48f;
+  --danger: #f00; /* destructive actions only: border + text, never a fill */
 
   /* ---- elevation: one function, five steps ---- */
   --z-0: 0 0 .5px rgba(0, 0, 0, .12), 0 .5px .5px rgba(0, 0, 0, .24);

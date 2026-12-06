@@ -79,6 +79,10 @@ function App() {
         <div className="backdrop__light" />
       </div>
 
+      <a className="skip" href="#works">
+        跳到作品
+      </a>
+
       <header className="topbar">
         <a className="mark" href="./">
           LiCo16zy

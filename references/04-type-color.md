@@ -28,7 +28,7 @@ A hero with 12 + 16 + 64 is three roles. Adding a 13px button makes it four; but
 Rules:
 
 - **Two sizes per screen.** A page has one display or page title, and body. Section titles may add a third. Four sizes means the hierarchy is being propped up by scale instead of spacing.
-- **Labels are small and spaced.** 12px with `.12em` tracking reads as a label; 13px with no tracking reads as small text. The distinction is what makes a dense UI legible.
+- **Labels are small and spaced.** 12px with `.12em` tracking reads as a label (Latin). CJK labels use `.06em` — `.12em` on Chinese looks like broken kerning; 12px with no tracking reads as small text. The distinction is what makes a dense UI legible.
 - **Display tracking is negative for Latin only.** Above 40px, `-.02em` keeps a Latin line from falling apart — use `--track-display`. CJK display uses `--track-display-cjk` (0 to .02em): negative tracking on Chinese crushes strokes and looks broken. Below 24px, never use negative tracking.
 - **Buttons are labels.** 12px with tracking, not 13 or 14.
 - **Numbers are tabular.** `font-variant-numeric: tabular-nums` anywhere a value changes.
@@ -77,9 +77,10 @@ iirose uses exactly this for names over portraits. A solid backdrop is allowed o
 #FF0070  female / emphasis        (iirose's gender chip border)
 #4EBBF9  male / info
 #FFC48F  warm highlight / selection
+#F00     destructive — border or text on the confirming control only
 ```
 
-Budget: **one accent per screen**, at hairline weight or as a 1px border — never as a filled button. A filled accent button turns the whole page into a call to action, which is the opposite of quiet.
+Budget: **one accent per screen**, at hairline weight or as a 1px border — never as a filled button. A filled accent button turns the whole page into a call to action, which is the opposite of quiet. A destructive confirm may use `--danger` on its border and label so it is not one hairline away from Cancel.
 
 ## Theme switching
 

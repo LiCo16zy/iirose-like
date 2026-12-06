@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="noir">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>删除房间 · iirose-like</title>
+<style data-source="assets/tokens.css">
+/* iirose-like — design tokens
+   Derived from measurements of iirose.com (see references/07-sources.md).
+   MIT. Copy freely; do not add colours outside this file. */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- surface ramp: five steps, never more ---- */
+  --c-bg: #000;
+  --c-surface-1: #101010;
+  --c-surface-2: #202020;
+  --c-surface-3: #303030;
+  --c-surface-4: #404040;
+  --c-surface-5: #505050;
+
+  /* ---- ink: white at opacity, never gray hex ---- */
+  --ink-1: rgba(255, 255, 255, .75);
+  --ink-2: rgba(255, 255, 255, .5);
+  --ink-3: rgba(255, 255, 255, .35);
+  --ink-icon: rgba(255, 255, 255, .7);
+  --ink-full: #fff;
+  --ink-inverse: rgba(0, 0, 0, .75);
+
+  /* ---- hairlines: structure, not decoration ---- */
+  --line-1: rgba(255, 255, 255, .08);
+  --line-2: rgba(255, 255, 255, .12);
+  --line-3: rgba(255, 255, 255, .16);
+  --line-dark: rgba(0, 0, 0, .16);
+
+  /* ---- glass: only over a material, never over an opaque panel ---- */
+  --glass: rgba(255, 255, 255, .05);
+  --glass-blur: 12px;
+
+  /* ---- accents: semantic only, one per screen ---- */
+  --accent: #ff0070;
+  --accent-2: #4ebbf9;
+  --accent-warm: #ffc48f;
+
+  /* ---- elevation: one function, five steps ---- */
+  --z-0: 0 0 .5px rgba(0, 0, 0, .12), 0 .5px .5px rgba(0, 0, 0, .24);
+  --z-1: 0 0 1px rgba(0, 0, 0, .12), 0 1px 1px rgba(0, 0, 0, .24);
+  --z-2: 0 0 2px rgba(0, 0, 0, .12), 0 2px 2px rgba(0, 0, 0, .24);
+  --z-3: 0 0 3px rgba(0, 0, 0, .12), 0 3px 3px rgba(0, 0, 0, .24);
+  --z-4: 0 0 4px rgba(0, 0, 0, .12), 0 4px 4px rgba(0, 0, 0, .24);
+
+  /* ---- radius: four meanings, nothing else ---- */
+  --r-0: 0;
+  --r-leaf: 12px;
+  --r-pill: 38px;
+  --r-dot: 50%; /* only on status dots <= 8px */
+
+  /* ---- spacing rhythm ---- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 40px;
+  --s-7: 80px;
+
+  /* ---- layout ---- */
+  --rail: 40px;
+  --content: 980px;
+  --gutter: 48px;
+
+  /* ---- type ---- */
+  --font-sans: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, "Noto Sans SC", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", Consolas, "Liberation Mono", monospace;
+  --fs-12: 12px;
+  --fs-13: 13px; /* dense-row body only: replaces 14px, never accompanies it */
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-20: 20px;
+  --fs-24: 24px;
+  --fs-32: 32px;
+  --fs-40: 40px;
+  --fs-64: 64px;
+  --lh-tight: 1.25;
+  --lh-body: 1.7;
+  --track-label: .12em;
+  --track-display: -.02em;      /* Latin display only */
+  --track-display-cjk: 0em;     /* CJK display: 0 to .02em, never negative */
+
+  /* ---- motion: one curve ---- */
+  --ease: cubic-bezier(.19, 1, .22, 1);
+  --d-fast: 150ms;
+  --d-base: 250ms;
+  --d-slow: 500ms;
+  --d-max: 700ms;
+}
+
+/* paper mode: same geometry, inverted ramp. Use data-mode="paper" on <html>. */
+[data-mode="paper"] {
+  color-scheme: light;
+  --c-bg: #f4f2ee;
+  --c-surface-1: #ffffff;
+  --c-surface-2: #ebe7e1;
+  --c-surface-3: #ddd8d0;
+  --c-surface-4: #cfc9c0;
+  --c-surface-5: #c1bab0;
+
+  --ink-1: rgba(0, 0, 0, .78);
+  --ink-2: rgba(0, 0, 0, .52);
+  --ink-3: rgba(0, 0, 0, .38);
+  --ink-icon: rgba(0, 0, 0, .62);
+  --ink-full: #000;
+  --ink-inverse: rgba(255, 255, 255, .75);
+
+  --line-1: rgba(0, 0, 0, .08);
+  --line-2: rgba(0, 0, 0, .12);
+  --line-3: rgba(0, 0, 0, .18);
+  --line-dark: rgba(255, 255, 255, .2);
+
+  --glass: rgba(0, 0, 0, .04);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--c-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--ink-1);
+  font-family: var(--font-sans);
+  font-size: var(--fs-14);
+  line-height: var(--lh-body);
+  overflow-wrap: break-word;
+  transition: background-color var(--d-base) var(--ease), color var(--d-base) var(--ease);
+}
+
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; background: transparent; border: 0; outline: none; }
+img { display: block; max-width: 100%; }
+
+::selection { color: var(--ink-full); background: rgba(0, 0, 0, .5); }
+
+:focus-visible { outline: 1px solid var(--line-3); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+</style>
+<style data-source="fixture">
+/* ===== fixture styles: every value below comes from tokens.css ===== */
+
+html { background: var(--c-bg); }
+html[data-modal="true"] { overflow: hidden; }
+body { min-height: 100vh; }
+
+/* ---- 01 material: SVG turbulence, no image file, no external url ---- */
+.backdrop { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: var(--c-bg); }
+.backdrop__material { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .22; }
+.backdrop::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 90% at 20% 0%, rgba(255, 255, 255, .055), transparent 60%); }
+
+/* ---- 02 page shell ---- */
+.shell { position: relative; z-index: 1; width: min(100% - 2 * var(--gutter), var(--content)); margin-inline: auto; min-height: 100vh; padding: var(--s-7) 0; display: grid; align-content: center; }
+
+/* ---- 03 panel: the one glass plane, it sits over the material ---- */
+.panel { background: var(--glass); border: 1px solid var(--line-1); box-shadow: var(--z-1); backdrop-filter: blur(var(--glass-blur)) saturate(.8); }
+.panel__rail { display: flex; align-items: center; gap: var(--s-3); height: var(--rail); padding: 0 var(--s-5); border-bottom: 1px solid var(--line-1); }
+.panel__rail--foot { border-bottom: 0; border-top: 1px solid var(--line-1); justify-content: space-between; }
+.panel__title { margin: 0; font-size: var(--fs-12); font-weight: 400; letter-spacing: var(--track-label); color: var(--ink-2); }
+.icon { flex: none; width: var(--s-4); height: var(--s-4); color: var(--ink-icon); }
+
+/* ---- 04 rows: hairline separated, one status dot each ---- */
+.rows { margin: 0; padding: 0; list-style: none; }
+.row { display: flex; align-items: center; gap: var(--s-3); height: 64px; padding: 0 var(--s-5); border-bottom: 1px solid var(--line-1); }
+.row:last-child { border-bottom: 0; }
+.dot { flex: none; width: 6px; height: 6px; border-radius: var(--r-dot); background: var(--ink-1); }
+.dot--idle { background: var(--ink-3); }
+.row__name { font-size: var(--fs-14); color: var(--ink-full); }
+.row__meta { margin-left: auto; font-size: var(--fs-12); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.panel__count { margin: 0; font-size: var(--fs-12); letter-spacing: var(--track-label); color: var(--ink-2); }
+
+/* ---- 05 pill button ---- */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 0 var(--s-5); border: 1px solid var(--line-2); border-radius: var(--r-pill); font-size: var(--fs-12); letter-spacing: var(--track-label); color: var(--ink-1); transition: opacity var(--d-fast) var(--ease), border-color var(--d-fast) var(--ease); }
+.btn::after { content: ""; position: absolute; inset: -4px; }
+.btn:hover { opacity: .7; border-color: var(--line-3); }
+.btn:active { opacity: .35; }
+.btn--primary { color: var(--ink-full); border-color: var(--line-3); }
+.btn[disabled] { opacity: .35; pointer-events: none; }
+
+/* ---- 06 overlay: scrim + dialog, 250ms, opacity and transform only ---- */
+.overlay { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; padding: var(--s-5); }
+.overlay[hidden] { display: none; }
+.scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, .65); opacity: 0; transition: opacity var(--d-base) var(--ease); }
+.dialog { position: relative; z-index: 50; display: grid; grid-template-rows: var(--rail) 1fr var(--rail); width: 100%; max-width: 420px; background: var(--c-surface-1); border: 1px solid var(--line-2); box-shadow: var(--z-3); opacity: 0; transform: translate3d(0, 8px, 0); transition: opacity var(--d-base) var(--ease), transform var(--d-base) var(--ease); }
+.overlay[data-open="true"] .scrim { opacity: 1; }
+.overlay[data-open="true"] .dialog { opacity: 1; transform: translate3d(0, 0, 0); }
+.dialog__rail { display: flex; align-items: center; gap: var(--s-3); padding: 0 var(--s-5); border-bottom: 1px solid var(--line-1); }
+.dialog__eyebrow { margin: 0; font-size: var(--fs-12); letter-spacing: var(--track-label); color: var(--ink-2); }
+.nw { white-space: nowrap; }
+.dialog__body { padding: var(--s-5); }
+.dialog__q { margin: 0 0 var(--s-3); font-size: var(--fs-24); font-weight: 500; line-height: var(--lh-tight); letter-spacing: var(--track-display-cjk); color: var(--ink-full); }
+.dialog__p { margin: 0; font-size: var(--fs-14); line-height: var(--lh-body); color: var(--ink-1); }
+.dialog__p--sub { color: var(--ink-2); }
+.dialog__foot { display: flex; align-items: center; justify-content: flex-end; gap: var(--s-3); padding: 0 var(--s-5); border-top: 1px solid var(--line-1); }
+
+/* ---- 07 toast ---- */
+.toast { position: fixed; left: 50%; bottom: var(--s-5); z-index: 60; display: flex; align-items: center; gap: var(--s-3); min-width: 240px; max-width: 432px; padding: var(--s-3) var(--s-5); background: var(--c-surface-2); border: 1px solid var(--line-2); box-shadow: var(--z-2); font-size: var(--fs-14); color: var(--ink-1); opacity: 0; pointer-events: none; transform: translate(-50%, 12px); transition: opacity var(--d-base) var(--ease), transform var(--d-base) var(--ease); }
+.toast[data-open="true"] { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---- 08 gutters: 48 / 24 / 20, the only breakpoints ---- */
+@media (max-width: 1080px) { :root { --gutter: 24px; } }
+@media (max-width: 720px) { :root { --gutter: 20px; } .overlay { padding: var(--s-4); } }
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true">
+  <svg class="backdrop__material" viewBox="0 0 1200 1200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.16" numOctaves="5" seed="11" stitchTiles="stitch"></feTurbulence>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.36  0 0 0 0 0.30  1 0 0 0 0"></feColorMatrix>
+    </filter>
+    <rect width="1200" height="1200" filter="url(#grain)"></rect>
+  </svg>
+</div>
+
+<main class="shell" data-page>
+  <section class="panel" aria-label="房间列表">
+    <header class="panel__rail">
+      <svg class="icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.6 13.4 8 8 13.4 2.6 8Z" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>
+      <h1 class="panel__title">房间列表</h1>
+    </header>
+    <ul class="rows">
+      <li class="row" data-subject>
+        <span class="dot" aria-hidden="true"></span>
+        <span class="row__name">雨声与书页</span>
+        <span class="row__meta">12 人 · 正在听雨</span>
+      </li>
+      <li class="row">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="row__name">凌晨四点的海</span>
+        <span class="row__meta">3 人 · 无人说话</span>
+      </li>
+      <li class="row">
+        <span class="dot dot--idle" aria-hidden="true"></span>
+        <span class="row__name">空房间</span>
+        <span class="row__meta">0 人 · 闲置三天</span>
+      </li>
+    </ul>
+    <footer class="panel__rail panel__rail--foot">
+      <p class="panel__count" data-count>共 3 间 · 1 间有人</p>
+      <button class="btn" type="button" data-trigger>删除房间</button>
+    </footer>
+  </section>
+</main>
+
+<div class="overlay" data-overlay hidden data-open="false">
+  <div class="scrim" data-scrim></div>
+  <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-q" aria-describedby="dialog-l1 dialog-l2">
+    <header class="dialog__rail">
+      <p class="dialog__eyebrow">删除房间</p>
+    </header>
+    <div class="dialog__body">
+      <h2 class="dialog__q" id="dialog-q">删除<span class="nw">「雨声与书页」</span>？</h2>
+      <p class="dialog__p" id="dialog-l1">12 位成员会立即离开，聊天记录保留 <span class="nw">30 天</span>。</p>
+      <p class="dialog__p dialog__p--sub" id="dialog-l2">此操作无法撤销。</p>
+    </div>
+    <footer class="dialog__foot">
+      <button class="btn" type="button" data-cancel>取消</button>
+      <button class="btn btn--primary" type="button" data-confirm>删除</button>
+    </footer>
+  </section>
+</div>
+
+<div class="toast" role="status" aria-live="polite" data-toast data-open="false">
+  <svg class="icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5 6.5 11.5 12.5 4.8" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>
+  <span data-toast-text></span>
+</div>
+<script>
+(function () {
+  "use strict";
+  var overlay = document.querySelector("[data-overlay]");
+  var scrim = document.querySelector("[data-scrim]");
+  var page = document.querySelector("[data-page]");
+  var trigger = document.querySelector("[data-trigger]");
+  var cancelBtn = document.querySelector("[data-cancel]");
+  var confirmBtn = document.querySelector("[data-confirm]");
+  var toast = document.querySelector("[data-toast]");
+  var toastText = document.querySelector("[data-toast-text]");
+  var subjectRow = document.querySelector("[data-subject]");
+  var countLabel = document.querySelector("[data-count]");
+  var root = document.documentElement;
+  var hideTimer = 0;
+  var toastTimer = 0;
+  var DURATION = 250;
+  var TOAST_LIFE = 1600;
+
+  function isOpen() { return overlay.dataset.open === "true"; }
+
+  function openDialog() {
+    if (isOpen()) return;
+    overlay.hidden = false;
+    overlay.dataset.open = "false";
+    void overlay.offsetWidth;
+    overlay.dataset.open = "true";
+    root.dataset.modal = "true";
+    page.inert = true;
+    cancelBtn.focus();
+  }
+
+  function closeDialog(restore) {
+    if (overlay.hidden) return;
+    overlay.dataset.open = "false";
+    root.dataset.modal = "false";
+    page.inert = false;
+    window.clearTimeout(hideTimer);
+    hideTimer = window.setTimeout(function () {
+      if (overlay.dataset.open === "false") overlay.hidden = true;
+    }, DURATION);
+    if (restore !== false && trigger && !trigger.disabled) trigger.focus();
+  }
+
+  function showToast(message) {
+    toastText.textContent = message;
+    toast.dataset.open = "true";
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toast.dataset.open = "false"; }, TOAST_LIFE);
+  }
+
+  trigger.addEventListener("click", openDialog);
+  cancelBtn.addEventListener("click", function () { closeDialog(); });
+  scrim.addEventListener("click", function () { closeDialog(); });
+  confirmBtn.addEventListener("click", function () {
+    closeDialog(false);
+    subjectRow.remove();
+    countLabel.textContent = "共 2 间 · 1 间有人";
+    trigger.disabled = true;
+    showToast("已删除「雨声与书页」");
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && isOpen()) {
+      event.preventDefault();
+      closeDialog();
+      return;
+    }
+    if (event.key !== "Tab" || !isOpen()) return;
+    var first = cancelBtn;
+    var last = confirmBtn;
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  });
+
+  window.requestAnimationFrame(function () { openDialog(); });
+})();
+</script>
+</body>
+</html>

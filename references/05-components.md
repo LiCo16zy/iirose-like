@@ -4,7 +4,7 @@ Copy these. They assume `assets/tokens.css` is loaded, and they obey the type-ro
 
 ## Panel
 
-The base surface. 40px rail, 1px hairline, z-1, body padding 24.
+The base surface. 40px rail, 1px hairline, z-1, body padding 24. The rail is 40px **tall**; the title inside it is a 12px label — "40px rail title" never means a 40px font.
 
 ```html
 <section class="panel">
@@ -142,7 +142,7 @@ Glass needs a material behind it. Over an opaque panel, the blur samples nothing
 }
 ```
 
-One glass surface per screen. Never nest glass in glass.
+One glass surface per screen. Never nest glass in glass. A modal sits on a scrim, not on a material — modals are solid, always.
 
 ## Tabs
 
